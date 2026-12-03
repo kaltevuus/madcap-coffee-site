@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Madcap Coffee · Subscriptions</title>
+  <link rel="stylesheet" href="vendor/fontawesome/css/fontawesome.min.css">
+  <link rel="stylesheet" href="vendor/fontawesome/css/solid.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <p class="student-notice" role="note">Student project for a graphic design class at Kendall College of Art and Design. Not affiliated with or endorsed by Madcap Coffee. This is not a real store, and nothing can be ordered here.</p>
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="Madcap Coffee home"></a>
+    <nav class="nav label-nav" aria-label="Main">
+      <a href="index.html#shop-coffee">Shop</a>
+      <a href="subscriptions.html" aria-current="page">Subscriptions</a>
+      <a href="coming-soon.html?page=Wholesale">Wholesale</a>
+      <a href="coming-soon.html?page=Caf%C3%A9s">Cafés</a>
+      <a href="coming-soon.html?page=Journal">Journal</a>
+    </nav>
+    <div class="header-icons">
+      <a class="header-icon" href="coming-soon.html?page=Account" aria-label="Account"><i class="fa-solid fa-user" aria-hidden="true"></i></a>
+      <a class="header-icon" href="coming-soon.html?page=Cart" aria-label="Cart"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></a>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <p class="label-eyebrow text-secondary nowrap">Subscriptions</p>
+      <h1 class="display-page-title nowrap">Coffee on your schedule</h1>
+      <p class="body-default text-secondary">Choose a subscription and how often it ships. Change it anytime.</p>
+    </section>
+
+    <section class="exit-strip" aria-labelledby="exit-title">
+      <h2 class="heading-subsection text-brand nowrap" id="exit-title">Know the way out before you sign up</h2>
+      <ul class="exit-items">
+        <li class="exit-item">
+          <i class="exit-icon fa-solid fa-calendar-days" aria-hidden="true"></i>
+          <p class="body-default text-brand nowrap">Choose how often</p>
+          <p class="body-small text-secondary">Pick how often it ships. Change it anytime.</p>
+        </li>
+        <li class="exit-item">
+          <i class="exit-icon fa-solid fa-forward" aria-hidden="true"></i>
+          <p class="body-default text-brand nowrap">Skip a delivery</p>
+          <p class="body-small text-secondary">We email you 3 days before each bag. Still have coffee? Skip it right from that email.</p>
+        </li>
+        <li class="exit-item">
+          <i class="exit-icon fa-solid fa-pause" aria-hidden="true"></i>
+          <p class="body-default text-brand nowrap">Pause anytime</p>
+          <p class="body-small text-secondary">Pause deliveries and pick back up later.</p>
+        </li>
+        <li class="exit-item">
+          <i class="exit-icon fa-solid fa-circle-xmark" aria-hidden="true"></i>
+          <p class="body-default text-brand nowrap">Cancel anytime</p>
+          <p class="body-small text-secondary">Stop whenever you want, right from your account.</p>
+        </li>
+      </ul>
+      <button type="button" class="text-link label-button" data-open-drawer aria-controls="skip-drawer" aria-haspopup="dialog"><span class="text-link-label">How skipping works</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+    </section>
+
+    <section class="chooser" aria-labelledby="chooser-title">
+      <h2 class="heading-section" id="chooser-title">Which one is for me?</h2>
+      <p class="body-default text-secondary">New to specialty coffee, or just want a good everyday cup? Start with Blends. Like trying something different each time? Go Single Origin.</p>
+    </section>
+
+    <section class="options" aria-label="Subscription options">
+      <article class="option">
+        <div class="option-image" role="img" aria-label="Blends Subscription image placeholder"></div>
+        <div class="option-text">
+          <p class="tag label-eyebrow">Good place to start</p>
+          <h2 class="heading-subsection nowrap">Blends Subscription</h2>
+          <p class="body-small text-tertiary">Our everyday coffees. Balanced and smooth, close to the coffee you already drink.</p>
+          <p class="body-small text-primary">Tastes like: chocolate · caramel · nuts</p>
+          <a class="button button--secondary label-button" href="product.html?sub=blends">Choose</a>
+        </div>
+      </article>
+      <article class="option">
+        <div class="option-image" role="img" aria-label="Single Origin Subscription image placeholder"></div>
+        <div class="option-text">
+          <h2 class="heading-subsection nowrap">Single Origin Subscription</h2>
+          <p class="body-small text-tertiary">A different single-farm coffee in every delivery, picked by our roasters as each harvest comes in. Best if you like trying something new.</p>
+          <p class="body-small text-primary">Tastes like: fruit · florals · changes every bag</p>
+          <a class="button button--secondary label-button" href="product.html?sub=single-origin">Choose</a>
+        </div>
+      </article>
+    </section>
+
+    <p class="info-note body-small">Who picks the coffee? We do, from the subscription you choose. Your reminder email says which one is coming, so you can skip it if it's not for you.</p>
+  </main>
+
+  <div class="overlay" data-close-drawer hidden></div>
+  <div class="drawer" id="skip-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-top">
+      <h2 class="heading-section" id="drawer-title">How skipping works</h2>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <span class="step-num label-button">1</span>
+        <div class="step-text">
+          <p class="heading-subsection nowrap">We remind you before each bag ships</p>
+          <p class="body-small text-secondary">An email 3 days before shipping. It says which coffee is coming, so you're never caught off guard.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-num label-button">2</span>
+        <div class="step-text">
+          <p class="heading-subsection nowrap">Skip it or push it back</p>
+          <p class="body-small text-secondary">Tap Skip in that email, or go to Account › Subscription. One click either way.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-num label-button">3</span>
+        <div class="step-text">
+          <p class="heading-subsection nowrap">Pause or change how often</p>
+          <p class="body-small text-secondary">Drinking less lately? Pause, or switch to a slower schedule.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-num label-button">4</span>
+        <div class="step-text">
+          <p class="heading-subsection nowrap">Cancel anytime</p>
+          <p class="body-small text-secondary">Right from Account › Subscription.</p>
+        </div>
+      </li>
+    </ol>
+    <button type="button" class="button button--primary button--block label-button" data-close-drawer>Got it, back to my coffee</button>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,476 @@
+/* Madcap Coffee Subscriptions
+   Built from DESIGN.md (Lab 14) on top of the Lab 12 v2 wireframes.
+   Plain CSS, no build step. Token names match DESIGN.md. */
+
+/* ---------- Fonts (bundled locally) ---------- */
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/barlow-latin-500-normal.woff2") format("woff2"),
+       url("../fonts/barlow-latin-500-normal.woff") format("woff");
+}
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/barlow-latin-600-normal.woff2") format("woff2"),
+       url("../fonts/barlow-latin-600-normal.woff") format("woff");
+}
+
+/* ---------- Tokens ---------- */
+:root {
+  /* Primitives: color. Don't use these directly; use a semantic token. */
+  --neutral-0: #FFFFFF;
+  --neutral-50: #F6F6F6;
+  --neutral-200: #DDDDDD;
+  --neutral-600: #595959;
+  --neutral-700: #444444;
+  --neutral-900: #111111;
+  --neutral-1000: #000000;
+  --cream-100: #F4F2EB;
+  --cream-200: #EEECE4;
+  --cream-300: #E2DFD4;
+  --espresso-900: #24211D;
+  --orchid-400: #CF76F1;
+  --orchid-700: #9B3FC0;
+  --red-700: #D20000;
+  --black-alpha-60: #14141499;
+  --white-alpha-10: #FFFFFF1A;
+
+  /* Semantic: text */
+  --text-primary: var(--neutral-1000);
+  --text-secondary: var(--neutral-700);
+  --text-tertiary: var(--neutral-600);
+  --text-inverse: var(--neutral-0);
+  --text-brand: var(--espresso-900);
+  --text-danger: var(--red-700);
+  --text-disabled: var(--neutral-600);
+
+  /* Semantic: background */
+  --background-primary: var(--neutral-0);
+  --background-secondary: var(--neutral-50);
+  --background-brand: var(--cream-200);
+  --background-brand-subtle: var(--cream-100);
+  --background-inverse: var(--neutral-900);
+  --background-action-primary: var(--neutral-900);
+  --background-action-primary-hover: var(--neutral-700);
+  --background-action-secondary: var(--neutral-0);
+  --background-action-secondary-hover: var(--neutral-50);
+  --background-action-brand: var(--espresso-900);
+  --background-option: var(--cream-200);
+  --background-option-hover: var(--cream-300);
+  --background-option-selected: var(--neutral-900);
+  --background-option-selected-hover: var(--neutral-700);
+  --background-disabled: var(--neutral-200);
+  --background-overlay: var(--black-alpha-60);
+
+  /* Semantic: border */
+  --border-default: var(--neutral-200);
+  --border-strong: var(--neutral-1000);
+  --border-inverse: var(--white-alpha-10);
+  --border-focus: var(--orchid-700);
+  --border-danger: var(--red-700);
+  --border-disabled: var(--neutral-200);
+
+  /* Semantic: accent, feedback, icon */
+  --accent-primary: var(--orchid-400);
+  --feedback-danger: var(--red-700);
+  --icon-primary: var(--neutral-1000);
+  --icon-inverse: var(--neutral-0);
+  --icon-disabled: var(--neutral-600);
+
+  /* Typography */
+  --font-family-brand: "Barlow", system-ui, sans-serif;
+
+  /* Rounded */
+  --rounded-0: 0px;
+  --rounded-999: 999px;
+  --rounded-control: var(--rounded-0);
+  --rounded-card: var(--rounded-0);
+  --rounded-round: var(--rounded-999);
+
+  /* Spacing: primitives */
+  --spacing-5: 5px;
+  --spacing-10: 10px;
+  --spacing-15: 15px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-30: 30px;
+  --spacing-55: 55px;
+  --spacing-72: 72px;
+  /* Spacing: semantic */
+  --gap-xs: var(--spacing-5);
+  --gap-sm: var(--spacing-10);
+  --inset-sm: var(--spacing-10);
+  --inset-md: var(--spacing-15);
+  --inset-lg: var(--spacing-20);
+  --button-x: var(--spacing-24);
+  --button-y: var(--spacing-15);
+  --field-inset: var(--spacing-15);
+  --grid-gutter: var(--spacing-30);
+  --section-gap: var(--spacing-30);
+  --page-margin: var(--spacing-55);
+  --promo-inset: var(--spacing-72);
+
+  /* Border width */
+  --border-width-1: 1px;
+  --border-width-2: 2px;
+  --border-width-default: var(--border-width-1);
+  --border-width-emphasis: var(--border-width-2);
+
+  /* Layout */
+  --page-max: 1440px;
+
+  /* Wireframe only, not in DESIGN.md: stand-in for the logo until there's a logo file. */
+  --wireframe-logo: var(--neutral-200);
+}
+
+/* Mobile: page margin drops to 15px (DESIGN.md › Layout) */
+@media (max-width: 640px) {
+  :root { --page-margin: var(--spacing-15); }
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+body {
+  margin: 0;
+  background: var(--background-primary);
+  color: var(--text-primary);
+  font-family: var(--font-family-brand);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+p, h1, h2, h3, ol, ul, dl, dd { margin: 0; padding: 0; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; border-radius: var(--rounded-control); }
+:focus-visible {
+  outline: var(--border-width-emphasis) solid var(--border-focus);
+  outline-offset: 2px;
+}
+body.is-locked { overflow: hidden; }
+
+/* ---------- Typography (DESIGN.md › typography) ---------- */
+.display-page-title { font-weight: 600; font-size: 40px; line-height: 44px; letter-spacing: 0.8px; }
+.heading-section    { font-weight: 600; font-size: 28px; line-height: 32px; letter-spacing: 0.56px; }
+.heading-subsection { font-weight: 600; font-size: 20px; line-height: 24px; letter-spacing: 0.4px; }
+.body-default       { font-weight: 500; font-size: 16px; line-height: 24px; letter-spacing: 0.32px; }
+.body-small         { font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: 0.28px; }
+.label-button       { font-weight: 600; font-size: 14px; line-height: 16px; letter-spacing: 1px; text-transform: uppercase; }
+.label-tab          { font-weight: 500; font-size: 16px; line-height: 20px; letter-spacing: 0.32px; text-transform: uppercase; }
+.label-nav          { font-weight: 600; font-size: 14px; line-height: 20px; letter-spacing: 0.28px; text-transform: uppercase; }
+.label-product      { font-weight: 500; font-size: 14px; line-height: 18px; letter-spacing: 0.28px; text-transform: uppercase; }
+.label-eyebrow      { font-weight: 600; font-size: 12px; line-height: 16px; letter-spacing: 1.44px; text-transform: uppercase; }
+.caption            { font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: 0.24px; }
+
+.text-primary   { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-tertiary  { color: var(--text-tertiary); }
+.text-brand     { color: var(--text-brand); }
+.nowrap { white-space: nowrap; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: relative;
+  min-height: 72px;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--page-margin);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--background-primary);
+}
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 100vw;
+  transform: translateX(-50%);
+  height: var(--border-width-default);
+  background: var(--border-default);
+}
+.logo { display: block; width: 120px; height: 28px; background: var(--wireframe-logo); }
+.nav { display: flex; gap: var(--grid-gutter); white-space: nowrap; color: var(--text-primary); }
+.nav a:hover { text-decoration: underline; text-decoration-color: var(--accent-primary); text-decoration-thickness: var(--border-width-emphasis); text-underline-offset: 6px; }
+.header-icons { display: flex; gap: var(--inset-lg); }
+.header-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; font-size: 20px;
+  color: var(--icon-primary);
+}
+
+/* ---------- Page container ---------- */
+.page {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--spacing-55) var(--page-margin) var(--spacing-72);
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+}
+.page--home { padding-top: var(--spacing-30); }
+.page--narrow {
+  padding-top: var(--spacing-72);
+  /* starts at column 2 of the 12-column grid */
+  padding-left: calc(var(--page-margin) + (min(100vw, var(--page-max)) - 2 * var(--page-margin) - 11 * var(--grid-gutter)) / 12 + var(--grid-gutter));
+}
+.page.page--narrow > * { width: 650px; max-width: 100%; }
+
+/* ---------- Button ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-sm);
+  padding: var(--button-y) var(--button-x);
+  border-radius: var(--rounded-control);
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+.button--primary { background: var(--background-action-primary); color: var(--text-inverse); }
+.button--primary:hover { background: var(--background-action-primary-hover); }
+.button--secondary {
+  background: var(--background-action-secondary);
+  color: var(--text-primary);
+  border: var(--border-width-default) solid var(--border-strong);
+}
+.button--secondary:hover { background: var(--background-action-secondary-hover); }
+.button:disabled,
+.button[aria-disabled="true"] {
+  background: var(--background-disabled);
+  color: var(--text-disabled);
+  border-color: var(--border-disabled);
+  cursor: not-allowed;
+}
+.button[aria-busy="true"] { cursor: progress; pointer-events: none; }
+.button[aria-busy="true"]:hover { background: var(--background-action-primary); }
+.button .fa-spinner { color: var(--icon-inverse); }
+.button--block { display: flex; width: 100%; }
+.button-row { display: flex; gap: var(--gap-sm); align-items: flex-start; }
+
+/* ---------- Option chip ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: var(--gap-xs); }
+.option-chip {
+  padding: var(--inset-sm) var(--inset-lg);
+  background: var(--background-option);
+  color: var(--text-secondary);
+  border-radius: var(--rounded-control);
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+.option-chip:hover { background: var(--background-option-hover); }
+.option-chip[aria-pressed="true"] { background: var(--background-option-selected); color: var(--text-inverse); }
+.option-chip[aria-pressed="true"]:hover { background: var(--background-option-selected-hover); }
+.option-chip:disabled { background: var(--background-disabled); color: var(--text-disabled); cursor: not-allowed; }
+
+/* ---------- Text link ---------- */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  color: var(--text-primary);
+  text-align: left;
+}
+.text-link .fa-solid { color: var(--icon-primary); font-size: 0.9em; }
+.text-link:hover .text-link-label {
+  text-decoration: underline;
+  text-decoration-color: var(--accent-primary);
+  text-decoration-thickness: var(--border-width-emphasis);
+  text-underline-offset: 4px;
+}
+.text-link:focus-visible { outline-offset: 10px; }
+.text-link[aria-disabled="true"] { color: var(--text-disabled); pointer-events: none; }
+.text-link[aria-disabled="true"] .fa-solid { color: var(--icon-disabled); }
+
+/* ---------- Homepage ---------- */
+.promo {
+  min-height: 380px;
+  display: flex;
+  align-items: center;
+  padding-left: var(--promo-inset);
+  background: var(--background-secondary); /* image well */
+}
+.promo-copy {
+  width: 536px;
+  max-width: 100%;
+  padding: var(--grid-gutter);
+  display: flex;
+  flex-direction: column;
+  gap: var(--inset-md);
+  background: var(--background-brand); /* cream means subscription */
+}
+.shop { display: flex; flex-direction: column; gap: var(--inset-md); scroll-margin-top: 20px; }
+.cards { display: flex; gap: var(--grid-gutter); align-items: flex-start; }
+.card { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: var(--gap-xs); align-items: flex-start; }
+.card-image { width: 100%; height: 190px; background: var(--background-secondary); }
+.card .text-link { margin-top: var(--gap-xs); }
+
+/* ---------- Subscriptions page ---------- */
+.hero { display: flex; flex-direction: column; gap: var(--inset-md); }
+.hero .body-default { width: 650px; max-width: 100%; }
+
+.exit-strip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--inset-md);
+  align-items: flex-start;
+  padding: var(--inset-lg);
+  background: var(--background-brand);
+}
+.exit-items { display: flex; gap: var(--grid-gutter); width: 100%; align-items: flex-start; list-style: none; }
+.exit-item { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: var(--gap-xs); }
+.exit-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; font-size: 26px;
+  color: var(--icon-primary);
+}
+
+.options { display: flex; gap: var(--grid-gutter); align-items: flex-start; }
+.option { flex: 1 0 0; min-width: 0; display: flex; gap: var(--inset-lg); align-items: flex-start; } /* Lab 17: top-aligned, cards differ in height */
+.option-image { flex: none; width: 160px; height: 160px; background: var(--background-secondary); }
+.option-text { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: var(--gap-sm); align-items: flex-start; }
+
+/* ---------- Product page ---------- */
+.product { display: flex; gap: var(--grid-gutter); align-items: flex-start; }
+/* Image gives up width before the buy column does, so chips and title stay on screen between 1025px and 1310px. */
+.product-image { flex: 0 1 650px; min-width: 0; aspect-ratio: 650 / 560; background: var(--background-secondary); }
+.buy { flex: 1 0 420px; min-width: 0; display: flex; flex-direction: column; gap: var(--inset-lg); align-items: flex-start; }
+.buy .display-page-title { white-space: normal; }
+.price-row { display: flex; align-items: baseline; gap: var(--gap-sm); }
+.field { display: flex; flex-direction: column; gap: var(--gap-sm); align-items: flex-start; min-width: 0; }
+
+.note {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xs);
+  align-items: flex-start;
+  padding: var(--inset-md);
+  background: var(--background-brand);
+}
+.note .text-link { margin-top: var(--gap-xs); }
+
+/* ---------- Confirmation ---------- */
+.summary-list { display: flex; flex-direction: column; gap: var(--inset-sm); }
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--inset-sm);
+  padding: var(--inset-lg);
+  border: var(--border-width-default) solid var(--border-default); /* decorative */
+}
+.summary-row { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--inset-lg); }
+.summary-row dd { text-align: right; }
+
+/* ---------- Lab 17 additions (DESIGN.md › Tag, Info note, Option chip helper line) ---------- */
+.tag {
+  display: inline-flex;
+  padding: var(--gap-xs) var(--gap-sm);
+  border: var(--border-width-default) solid var(--border-strong);
+  border-radius: var(--rounded-control);
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.info-note {
+  width: 100%;
+  padding: var(--inset-sm) var(--inset-md);
+  background: var(--background-primary);
+  border: var(--border-width-default) solid var(--border-default); /* decorative edge, not a field */
+  border-radius: var(--rounded-card);
+  color: var(--text-primary);
+}
+.info-note[hidden] { display: none; }
+.chooser { display: flex; flex-direction: column; gap: var(--gap-sm); }
+.sub-about { display: flex; flex-direction: column; gap: var(--gap-xs); max-width: 65ch; }
+.summary-note {
+  padding-top: var(--inset-sm);
+  border-top: var(--border-width-default) solid var(--border-default);
+}
+
+/* ---------- Drawer ---------- */
+.overlay { position: fixed; inset: 0; background: var(--background-overlay); z-index: 10; }
+.drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 650px;
+  max-width: 100%;
+  overflow-y: auto;
+  padding: var(--page-margin) var(--page-margin) var(--page-margin) var(--promo-inset);
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  background: var(--background-primary);
+  z-index: 11;
+}
+.overlay[hidden], .drawer[hidden] { display: none; }
+.drawer-top { display: flex; align-items: center; justify-content: space-between; gap: var(--inset-md); }
+.drawer-close {
+  flex: none;
+  display: flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; font-size: 22px;
+  color: var(--icon-primary);
+}
+.steps { display: flex; flex-direction: column; gap: var(--inset-lg); list-style: none; }
+.step { display: flex; gap: var(--inset-md); align-items: flex-start; }
+.step-num {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--background-brand);
+  color: var(--text-brand);
+}
+.step-text { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: var(--gap-xs); }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1024px) {
+  .nowrap { white-space: normal; }
+  .product, .options { flex-direction: column; }
+  .product-image { flex: none; width: 100%; }
+  .buy { flex-basis: auto; width: 100%; }
+  .option { width: 100%; }
+  .exit-items, .cards { flex-wrap: wrap; row-gap: var(--inset-lg); }
+  .exit-item, .card { flex: 1 1 calc(50% - var(--grid-gutter)); }
+  .page--narrow { padding-left: var(--page-margin); }
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    flex-wrap: wrap;
+    row-gap: var(--inset-md);
+    padding-top: var(--inset-md);
+    padding-bottom: var(--inset-md);
+  }
+  .nav { order: 3; width: 100%; gap: var(--inset-lg); overflow-x: auto; padding-bottom: 2px; }
+  .page { padding-top: var(--spacing-30); padding-bottom: var(--spacing-55); }
+  .promo { min-height: 0; padding: var(--inset-md); }
+  .promo-copy { padding: var(--inset-lg); }
+  .exit-item, .card { flex-basis: 100%; }
+  .option { align-items: flex-start; }
+  .option-image { width: 112px; height: 112px; }
+  /* Lab 17: shorter image well on phones so the frequency chips stay above the fold (DESIGN.md › Layout) */
+  .product-image { aspect-ratio: 360 / 150; }
+  .button-row { flex-wrap: wrap; }
+  .drawer { padding: var(--inset-lg) var(--page-margin); }
+}
+
+/* Student project notice, shown at the top of every page */
+.student-notice {
+  margin: 0;
+  padding: 8px var(--page-margin);
+  background: var(--background-inverse);
+  color: var(--text-inverse);
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+}

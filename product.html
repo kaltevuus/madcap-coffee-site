@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Madcap Coffee · Blends Subscription</title>
+  <link rel="stylesheet" href="vendor/fontawesome/css/fontawesome.min.css">
+  <link rel="stylesheet" href="vendor/fontawesome/css/solid.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <p class="student-notice" role="note">Student project for a graphic design class at Kendall College of Art and Design. Not affiliated with or endorsed by Madcap Coffee. This is not a real store, and nothing can be ordered here.</p>
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="Madcap Coffee home"></a>
+    <nav class="nav label-nav" aria-label="Main">
+      <a href="index.html#shop-coffee">Shop</a>
+      <a href="subscriptions.html" aria-current="page">Subscriptions</a>
+      <a href="coming-soon.html?page=Wholesale">Wholesale</a>
+      <a href="coming-soon.html?page=Caf%C3%A9s">Cafés</a>
+      <a href="coming-soon.html?page=Journal">Journal</a>
+    </nav>
+    <div class="header-icons">
+      <a class="header-icon" href="coming-soon.html?page=Account" aria-label="Account"><i class="fa-solid fa-user" aria-hidden="true"></i></a>
+      <a class="header-icon" href="coming-soon.html?page=Cart" aria-label="Cart"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></a>
+    </div>
+  </header>
+
+  <main class="page">
+    <nav class="caption text-tertiary" aria-label="Breadcrumb"><a href="subscriptions.html">Subscriptions</a>&nbsp;&nbsp;/&nbsp;&nbsp;<span data-sub-name>Blends Subscription</span></nav>
+
+    <form class="product" action="confirmation.html" method="get">
+      <div class="product-image" role="img" aria-label="Product image placeholder"></div>
+      <div class="buy">
+        <input type="hidden" name="sub" value="blends" data-sub-input>
+        <input type="hidden" name="from" value="" data-from-input>
+        <p class="info-note body-small" data-from-note hidden></p>
+        <p class="label-eyebrow text-secondary nowrap">Subscription</p>
+        <h1 class="display-page-title nowrap" data-sub-name>Blends Subscription</h1>
+        <div class="sub-about">
+          <p class="body-small text-secondary" data-sub-desc>Our everyday coffees. We pick a blend for each bag, and your reminder email says which one before it ships.</p>
+          <p class="body-small text-primary" data-sub-taste>Tastes like: chocolate · caramel · nuts</p>
+        </div>
+        <p class="price-row"><span class="body-default text-secondary">Price per bag</span><span class="heading-subsection text-primary" data-price>$19.00</span></p>
+
+        <div class="field" role="group" aria-labelledby="ships-label">
+          <p class="heading-subsection nowrap" id="ships-label">How often should it ship?</p>
+          <div class="chips" data-chip-group>
+            <button type="button" class="option-chip label-product" data-value="Every week" aria-pressed="false">Every week</button>
+            <button type="button" class="option-chip label-product" data-value="Every 2 weeks" aria-pressed="false">Every 2 weeks</button>
+            <button type="button" class="option-chip label-product" data-value="Every 3 weeks" aria-pressed="true">Every 3 weeks</button>
+            <button type="button" class="option-chip label-product" data-value="Every 4 weeks" aria-pressed="false">Every 4 weeks</button>
+          </div>
+          <input type="hidden" name="ships" value="Every 3 weeks">
+          <p class="body-small text-tertiary">Not sure? Start slower. You can change it anytime.</p>
+        </div>
+
+        <div class="field" role="group" aria-labelledby="size-label">
+          <p class="heading-subsection nowrap" id="size-label">Bag size</p>
+          <div class="chips" data-chip-group>
+            <button type="button" class="option-chip label-product" data-value="8 oz" aria-pressed="true">8 oz</button>
+            <button type="button" class="option-chip label-product" data-value="2 lb" aria-pressed="false">2 lb</button>
+            <button type="button" class="option-chip label-product" data-value="5 lb" aria-pressed="false">5 lb</button>
+          </div>
+          <input type="hidden" name="size" value="8 oz">
+          <p class="body-small text-tertiary" data-cups aria-live="polite">8 oz makes about 11 to 15 cups. Every 3 weeks, that's about 4 to 5 cups a week.</p>
+        </div>
+
+        <div class="note">
+          <p class="body-default text-brand">Skip, pause or cancel anytime</p>
+          <p class="body-small text-secondary">We email you 3 days before each bag ships. Skip it right from that email, or from Account › Subscription.</p>
+          <button type="button" class="text-link label-button" data-open-drawer aria-controls="skip-drawer" aria-haspopup="dialog"><span class="text-link-label">How skipping works</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+        </div>
+
+        <button type="submit" class="button button--primary button--block label-button" data-subscribe>Subscribe</button>
+      </div>
+    </form>
+  </main>
+
+  <div class="overlay" data-close-drawer hidden></div>
+  <div class="drawer" id="skip-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-top">
+      <h2 class="heading-section" id="drawer-title">How skipping works</h2>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <span class="step-num label-button">1</span>
+        <div class="step-text">
+          <p class="heading-subsection nowrap">We remind you before each bag ships</p>
+          <p class="body-small text-secondary">An email 3 days before shipping. It says which coffee is coming, so you're never caught off guard.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-num label-button">2</span>
+        <div class="step-text">
+          <p class="heading-subsection nowrap">Skip it or push it back</p>
+          <p class="body-small text-secondary">Tap Skip in that email, or go to Account › Subscription. One click either way.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-num label-button">3</span>
+        <div class="step-text">
+          <p class="heading-subsection nowrap">Pause or change how often</p>
+          <p class="body-small text-secondary">Drinking less lately? Pause, or switch to a slower schedule.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-num label-button">4</span>
+        <div class="step-text">
+          <p class="heading-subsection nowrap">Cancel anytime</p>
+          <p class="body-small text-secondary">Right from Account › Subscription.</p>
+        </div>
+      </li>
+    </ol>
+    <button type="button" class="button button--primary button--block label-button" data-close-drawer>Got it, back to my coffee</button>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
