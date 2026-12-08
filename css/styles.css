@@ -195,7 +195,8 @@ body.is-locked { overflow: hidden; }
   height: var(--border-width-default);
   background: var(--border-default);
 }
-.logo { display: block; width: 120px; height: 28px; background: var(--wireframe-logo); }
+.logo { display: block; width: 156px; height: 20px; }
+.logo img { display: block; width: 100%; height: 100%; }
 .nav { display: flex; gap: var(--grid-gutter); white-space: nowrap; color: var(--text-primary); }
 .nav a:hover { text-decoration: underline; text-decoration-color: var(--accent-primary); text-decoration-thickness: var(--border-width-emphasis); text-underline-offset: 6px; }
 .header-icons { display: flex; gap: var(--inset-lg); }
@@ -294,7 +295,7 @@ body.is-locked { overflow: hidden; }
   display: flex;
   align-items: center;
   padding-left: var(--promo-inset);
-  background: var(--background-secondary); /* image well */
+  background: var(--background-secondary) url("../images/subscription-box.jpg") center 60% / cover no-repeat; /* image well */
 }
 .promo-copy {
   width: 536px;
@@ -308,7 +309,7 @@ body.is-locked { overflow: hidden; }
 .shop { display: flex; flex-direction: column; gap: var(--inset-md); scroll-margin-top: 20px; }
 .cards { display: flex; gap: var(--grid-gutter); align-items: flex-start; }
 .card { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: var(--gap-xs); align-items: flex-start; }
-.card-image { width: 100%; height: 190px; background: var(--background-secondary); }
+.card-image { display: block; width: 100%; height: 190px; object-fit: cover; background: var(--background-secondary); }
 .card .text-link { margin-top: var(--gap-xs); }
 
 /* ---------- Subscriptions page ---------- */
@@ -333,13 +334,13 @@ body.is-locked { overflow: hidden; }
 
 .options { display: flex; gap: var(--grid-gutter); align-items: flex-start; }
 .option { flex: 1 0 0; min-width: 0; display: flex; gap: var(--inset-lg); align-items: flex-start; } /* Lab 17: top-aligned, cards differ in height */
-.option-image { flex: none; width: 160px; height: 160px; background: var(--background-secondary); }
+.option-image { flex: none; display: block; width: 160px; height: 160px; object-fit: cover; background: var(--background-secondary); }
 .option-text { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: var(--gap-sm); align-items: flex-start; }
 
 /* ---------- Product page ---------- */
 .product { display: flex; gap: var(--grid-gutter); align-items: flex-start; }
 /* Image gives up width before the buy column does, so chips and title stay on screen between 1025px and 1310px. */
-.product-image { flex: 0 1 650px; min-width: 0; aspect-ratio: 650 / 560; background: var(--background-secondary); }
+.product-image { flex: 0 1 650px; min-width: 0; height: auto; aspect-ratio: 650 / 560; object-fit: cover; background: var(--background-secondary); }
 .buy { flex: 1 0 420px; min-width: 0; display: flex; flex-direction: column; gap: var(--inset-lg); align-items: flex-start; }
 .buy .display-page-title { white-space: normal; }
 .price-row { display: flex; align-items: baseline; gap: var(--gap-sm); }

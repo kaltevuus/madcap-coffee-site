@@ -20,21 +20,21 @@
       desc: "Our everyday coffees. We pick a blend for each bag, and your reminder email says which one before it ships.",
       taste: ["chocolate", "caramel", "nuts"],
       lineup: "Blends",
-      firstCoffee: "Harbor Blend"
+      firstCoffee: "Bolt"
     },
     "single-origin": {
       desc: "A different single-farm coffee in every delivery, picked by our roasters as each harvest comes in. Your reminder email says which one before it ships.",
       taste: ["fruit", "florals", "changes every bag"],
       lineup: "Single Origin",
-      firstCoffee: "Ethiopia Guji Natural"
+      firstCoffee: "Hunapu"
     }
   };
   // Lab 17: which subscription each coffee card belongs to (finding 3)
   var COFFEES = {
-    "Harbor Blend": "blends",
-    "Night Shift Espresso": "blends",
-    "Ethiopia Guji Natural": "single-origin",
-    "Colombia Huila Washed": "single-origin"
+    "Bolt": "blends",
+    "Day Dream": "blends",
+    "Hunapu": "single-origin",
+    "Karinga": "single-origin"
   };
   // Lab 17: cups per bag at 15 to 20 g a cup (finding 8)
   var CUPS = { "8 oz": [11, 15], "2 lb": [45, 60], "5 lb": [113, 151] };
@@ -50,6 +50,13 @@
       el.textContent = subName;
     });
     document.title = "Madcap Coffee · " + subName;
+
+    // Bag photo follows the subscription
+    var subImage = document.querySelector("[data-sub-image]");
+    if (subImage) {
+      subImage.src = "images/" + subKey + "-subscription.jpg";
+      subImage.alt = subName + " bag";
+    }
 
     // Lab 17: description, taste and who picks follow the subscription
     var copy = SUB_COPY[subKey];
