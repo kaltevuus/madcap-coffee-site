@@ -475,3 +475,41 @@ body.is-locked { overflow: hidden; }
   line-height: 1.4;
   text-align: center;
 }
+
+/* ---------- Lab 18: mobile fixes (from the mobile audit) ---------- */
+
+/* Shorter student notice on phones: same meaning, about half the height */
+.notice-short { display: none; }
+
+/* 44px tap areas without changing the look. The invisible ::after extends the
+   tap area; the visible element and its focus ring stay the same size. */
+.logo, .header-icon, .nav a, .text-link, .drawer-close, nav[aria-label="Breadcrumb"] a { position: relative; }
+/* Logo and header icons reach up more than down, so they don't overlap the nav row under them on phones */
+.logo::after { content: ""; position: absolute; inset: -19px 0 -5px; }
+.header-icon::after { content: ""; position: absolute; inset: -17px -10px -3px; }
+.drawer-close::after { content: ""; position: absolute; inset: -10px; }
+.nav a::after { content: ""; position: absolute; inset: -12px -6px; }
+.text-link::after { content: ""; position: absolute; inset: -14px -4px; }
+nav[aria-label="Breadcrumb"] a::after { content: ""; position: absolute; inset: -15px -11px; }
+.card .text-link { margin-top: var(--inset-sm); } /* room for its tap area under Add to cart */
+
+/* Choice chips: 44px tall (was 38) */
+.option-chip { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+
+@media (max-width: 1024px) {
+  /* Phones and tablets load a 1200px hero photo (132 KB instead of 444 KB) */
+  .promo { background-image: url("../images/subscription-box-1200.jpg"); }
+}
+
+@media (max-width: 640px) {
+  .notice-long { display: none; }
+  .notice-short { display: inline; }
+
+  /* Nav wraps onto two rows instead of hiding Journal off-screen */
+  .nav { flex-wrap: wrap; overflow-x: visible; column-gap: var(--inset-lg); row-gap: var(--spacing-24); padding-bottom: 0; }
+
+  /* Product page: when the "You came from" note shows, the photo gets shorter
+     so the frequency chips stay above the fold (DESIGN.md > Layout) */
+  .product-image { aspect-ratio: 360 / 130; }
+  .product:has(.info-note:not([hidden])) .product-image { aspect-ratio: 360 / 60; object-position: center 74%; }
+}

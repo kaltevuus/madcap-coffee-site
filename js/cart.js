@@ -238,7 +238,7 @@
         '<img class="cart-thumb" src="' + SUBS[s.sub].img + '" alt="" width="96" height="96">' +
         '<div class="cart-text">' +
           '<p class="label-eyebrow text-secondary">Subscription</p>' +
-          '<p class="heading-subsection">' + SUBS[s.sub].name + "</p>" +
+          '<div class="cart-head"><p class="heading-subsection">' + SUBS[s.sub].name + '</p><p class="body-default text-primary cart-price">' + money(subPrice()) + '<span class="caption text-tertiary">first bag</span></p></div>' +
           '<p class="body-small text-secondary">' + s.size + " · " + s.ships.toLowerCase() + (s.from ? " · starts with " + s.from : "") + "</p>" +
           '<p class="body-small text-secondary">Then ' + money(subPrice()) + " " + s.ships.toLowerCase() + ", charged when each bag ships.</p>" +
           '<div class="cart-actions">' +
@@ -246,7 +246,6 @@
             '<button type="button" class="text-link label-button" data-cart-act="remove-sub" aria-label="Remove ' + SUBS[s.sub].name + '"><span class="text-link-label">Remove</span></button>' +
           "</div>" +
         "</div>" +
-        '<p class="body-default text-primary cart-price">' + money(subPrice()) + '<span class="caption text-tertiary">first bag</span></p>' +
       "</li>";
     }
     cart.bags.forEach(function (b) {
@@ -254,7 +253,7 @@
         '<img class="cart-thumb" src="' + BAGS[b.coffee].img + '" alt="" width="96" height="96">' +
         '<div class="cart-text">' +
           '<p class="label-eyebrow text-secondary">Single bag</p>' +
-          '<p class="heading-subsection">' + b.coffee + "</p>" +
+          '<div class="cart-head"><p class="heading-subsection">' + b.coffee + '</p><p class="body-default text-primary cart-price">' + money(b.qty * BAGS[b.coffee].price) + "</p></div>" +
           '<p class="body-small text-secondary">8 oz · ' + money(BAGS[b.coffee].price) + " each · one time</p>" +
           '<div class="cart-actions">' +
             '<div class="qty" role="group" aria-label="Quantity of ' + b.coffee + '">' +
@@ -265,7 +264,6 @@
             '<button type="button" class="text-link label-button" data-cart-act="remove-bag" data-key="' + b.coffee + '" aria-label="Remove ' + b.coffee + '"><span class="text-link-label">Remove</span></button>' +
           "</div>" +
         "</div>" +
-        '<p class="body-default text-primary cart-price">' + money(b.qty * BAGS[b.coffee].price) + "</p>" +
       "</li>";
     });
     list.innerHTML = html;
@@ -281,6 +279,8 @@
     then.hidden = !cart.sub;
     if (cart.sub) then.textContent = "Then " + money(subPrice()) + " " + cart.sub.ships.toLowerCase() + ", charged when each bag ships. Skipped bags are never charged.";
     onCartPage.querySelector("[data-cart-note]").hidden = !cart.sub;
+    var barTotal = onCartPage.querySelector("[data-bar-total]");
+    if (barTotal) barTotal.textContent = money(total());
 
     // Put focus back where it was after a quantity change
     if (keepKey) {
@@ -292,6 +292,17 @@
   }
   function row(label, value) {
     return '<div class="summary-row"><dt class="body-small text-tertiary">' + label + '</dt><dd class="body-default text-primary">' + value + "</dd></div>";
+  }
+  // Phones: a Checkout bar stays at the bottom until the real Checkout button scrolls into view,
+  // so there's only ever one Checkout on screen
+  if (onCartPage && "IntersectionObserver" in window) {
+    var bar = onCartPage.querySelector("[data-cart-bar]");
+    var realBtn = onCartPage.querySelector("[data-cart-checkout]");
+    var seen = false;
+    function updateBar() { if (bar) bar.hidden = seen || count() === 0; }
+    new IntersectionObserver(function (entries) { seen = entries[0].isIntersecting; updateBar(); }).observe(realBtn);
+    var oldRender = renderCartPage;
+    renderCartPage = function () { oldRender(); updateBar(); };
   }
   if (onCartPage) {
     onCartPage.addEventListener("click", function (e) {

@@ -79,7 +79,9 @@
 .cart-thumb { flex: none; width: 96px; height: 96px; object-fit: cover; background: var(--background-secondary); }
 .cart-text { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: var(--gap-xs); align-items: flex-start; }
 .cart-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--inset-lg); margin-top: var(--gap-sm); }
+.cart-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--inset-md); width: 100%; }
 .cart-price { flex: none; display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+.cart-bar { display: none; }
 
 /* Quantity: two square buttons around the number */
 .qty { display: inline-flex; align-items: center; border: var(--border-width-default) solid var(--border-strong); }
@@ -102,7 +104,16 @@
   .cart-item { gap: var(--inset-md); flex-wrap: wrap; }
   .cart-thumb { width: 72px; height: 72px; }
   .cart-text { flex-basis: calc(100% - 72px - var(--inset-md)); }
-  .cart-price { flex-direction: row; gap: var(--gap-sm); align-items: baseline; width: 100%; justify-content: flex-end; }
+  /* Checkout bar pinned to the bottom of the screen */
+  .cart-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 8;
+    display: flex; align-items: center; justify-content: space-between; gap: var(--inset-md);
+    padding: var(--inset-sm) var(--page-margin) calc(var(--inset-sm) + env(safe-area-inset-bottom));
+    background: var(--background-primary);
+    border-top: var(--border-width-default) solid var(--border-strong);
+  }
+  .cart-bar[hidden] { display: none; }
+  main[data-page="cart"] { padding-bottom: 96px; }
 }
 
 /* Same as pages.css, for pages that don't load it */

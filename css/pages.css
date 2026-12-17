@@ -58,8 +58,9 @@
 .box-icon { flex: none; width: 24px; font-size: 18px; line-height: 24px; color: var(--icon-primary); text-align: center; }
 .box-text { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: var(--gap-xs); }
 
-/* Labels in summary rows stay on one line */
+/* Labels in summary rows stay on one line; long values wrap evenly */
 .layout .summary-row dt { white-space: nowrap; }
+.layout .summary-row dd { text-wrap: balance; }
 
 /* Totals */
 .total-row { padding-top: var(--inset-sm); border-top: var(--border-width-default) solid var(--border-default); }

@@ -188,7 +188,7 @@
   /* ---------- Account ---------- */
   function renderAccount() {
     var sub = common(), s = state.status;
-    if (s === "active") panel("Next bag", sub.first + " ships " + short(ship), "Your reminder email went out " + dayName(reminder) + ". Skip it by " + dayName(skipBy) + " at 11:59 pm and you won't be charged.");
+    if (s === "active") panel("Next bag", sub.first + " ships " + short(ship), "Your reminder email went out " + dayName(reminder) + ". Skip it by " + dayName(skipBy) + " at 11:59\u00a0pm and you won't be charged.");
     if (s === "skipped") panel("Next bag", sub.second + " ships " + short(nextAfterSkip()), "We'll email you 3 days before it ships, like always.");
     if (s === "paused") panel("Paused", "Paused until " + short(pausedUntil()), "Nothing ships and nothing is charged until then. We'll email you 3 days before your next bag.");
     if (s === "cancelled") panel("Cancelled", "Your subscription is cancelled", "No more bags will ship and nothing else will be charged. Your saved coffees and past bags are still here.");
@@ -219,14 +219,14 @@
     document.title = "Madcap Coffee · " + titles[s];
     step("reminder", "done", "Sent " + long(reminder));
     if (s === "active") {
-      panel("Skip window open", "Skip by " + dayName(skipBy), "You have until 11:59 pm " + dayName(skipBy) + ". " + sub.first + ", " + state.size + ", ships " + long(ship) + ". Skipped bags aren't charged.");
-      step("window", "now", "Open now, until " + long(skipBy) + " at 11:59 pm", "Skip, pause or change your bag here or from the email.");
+      panel("Skip window open", "Skip by " + dayName(skipBy), "You have until 11:59\u00a0pm " + dayName(skipBy) + ". " + sub.first + ", " + state.size + ", ships " + long(ship) + ". Skipped bags aren't charged.");
+      step("window", "now", "Open now, until " + long(skipBy) + " at 11:59\u00a0pm", "Skip, pause or change your bag here or from the email.");
       step("roast", "next", long(ship));
       step("ship", "next", long(ship));
       step("arrive", "next", arrives);
     } else {
       var why = { skipped: "You skipped this bag", paused: "You paused deliveries", cancelled: "You cancelled" }[s];
-      step("window", "done", why, s === "skipped" ? "Changed your mind? Undo it before " + dayName(skipBy) + " at 11:59 pm." : "");
+      step("window", "done", why, s === "skipped" ? "Changed your mind? Undo it before " + dayName(skipBy) + " at 11:59\u00a0pm." : "");
       ["roast", "ship", "arrive"].forEach(function (n) { step(n, "skipped", "Won't happen. Not charged."); });
       if (s === "skipped") panel("Next bag", sub.second + " ships " + short(nextAfterSkip()), "We'll email you 3 days before it ships, like always.");
       if (s === "paused") panel("Paused", "Paused until " + short(pausedUntil()), "Nothing ships and nothing is charged until then.");

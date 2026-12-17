@@ -218,6 +218,7 @@ components:
     typography: "{typography.label-product}"
     rounded: "{rounded.control}"
     padding: "{spacing.inset-sm} {spacing.inset-lg}"
+    minHeight: 44px
   option-chip-hover:
     backgroundColor: "{colors.background-option-hover}"
   option-chip-focus:
@@ -468,7 +469,7 @@ Headlines are always live text, never baked into a photo.
 
 Desktop uses a 1440px frame with a 12-column grid, a 30px gutter (spacing-grid-gutter) and a 55px margin (spacing-page-margin). On mobile the page margin drops to 15px (spacing-inset-md).
 
-**Frequency above the fold (Lab 17).** On the product page, the frequency chips sit fully above the fold at 1440×900 and 390×844. The Lab 17 info note, who-picks sentence and "Tastes like" line pushed them below the fold on phones, so the product image well shortens to 360:150 under 640px. Shorten the image before cutting the who-picks or taste lines.
+**Frequency above the fold (Lab 17).** On the product page, the frequency chips sit fully above the fold at 1440×900 and 390×844. The Lab 17 info note, who-picks sentence and "Tastes like" line pushed them below the fold on phones, so the product image well shortens under 640px. Shorten the image before cutting the who-picks or taste lines. **(Lab 18)** The image is now 360:130 on phones, and 360:60 (a strip showing the bag's label) when the "You came from" note shows. Before this, the chips ended at 913px on a 390×844 phone when someone came from a coffee card. Now they end at 838px.
 
 The spacing scale comes straight from the site's 5px rhythm: 5, 10, 15, 20, 24, 30, 55 and 72.
 
@@ -483,6 +484,12 @@ Gaps are the space between things and insets are the space inside things:
 - **promo-inset (72px)**: padding inside big promo panels.
 
 **Account, Checkout and Status (Lab 18).** These pages are one column on phones, with the most important block first. From 1025px, the block you act on moves into a 420px rail on the right that stays in view as you scroll (sticky, 30px from the top), with a 60px gap to the main column. On Account and Status the rail is the next-bag panel. On Checkout it's the order total, the cream note and the Pay button. On phones, Checkout keeps the rail at the end, so you review everything before you see Pay.
+
+**Phones (Lab 18 mobile audit).**
+- **Tap areas are at least 44×44px.** Where something looks smaller (header icons, nav links, the logo, text links, breadcrumbs, the drawer's close X), an invisible area around it takes the tap, so the look and the focus ring don't change. Header icons and the logo reach further up than down, so they don't overlap the nav row below.
+- **The nav wraps onto a second row under 640px** instead of hiding Journal off-screen.
+- **The student notice uses a shorter sentence under 640px** (2 lines instead of 4), with the same meaning.
+- **On the cart page**, a Checkout bar with the total stays at the bottom of the screen until the real Checkout button scrolls into view. There's only ever one Checkout on screen.
 
 ## Elevation & Depth
 
@@ -516,7 +523,7 @@ Every component shares the same state recipe. Hover steps the fill one shade dar
 
 **Use it** to pick one answer from a short set people can see all at once, like how often it ships or bag size.
 **Don't use it** for actions. Use Button.
-**Rule:** 2 to 5 chips in a row, exactly one selected per row, and labels of 15 characters or fewer, like "Every 4 weeks."
+**Rule:** 2 to 5 chips in a row, exactly one selected per row, and labels of 15 characters or fewer, like "Every 4 weeks." (Lab 18) Chips are at least 44px tall, so they're easy to tap on a phone.
 
 - **Selected** is the current choice.
 - **Hover** and **Focus** work like the button.
@@ -695,3 +702,13 @@ Added three pages people need after they sign up, built phone first from this sy
 6. Links: the header Account icon to Account, and Manage subscription to Account.
 7. Confirmation now shows the tasting notes from the coffee's own bag when someone came from one coffee.
 8. Cart: a count badge on the cart icon, a mini cart on hover (and after adding something), a cart page, Add to cart on the home page coffee cards, and Subscribe now adds to the cart. Checkout and the confirmation handle single bags.
+9. Mobile audit fixes:
+   - 44px tap areas everywhere and 44px chips.
+   - The nav wraps on phones, and the student notice is shorter there.
+   - The product photo is shorter on phones, so the frequency chips stay above the fold again.
+   - Cart prices sit beside item names, with a Checkout bar on phones.
+   - Long values wrap evenly.
+   - A lighter 1200px home photo for phones and tablets.
+   - A favicon and a description on every page.
+
+   Checked at 320, 375 and 390 wide: no sideways scrolling, no text under 12px, and 0 violations in an automated WCAG 2.2 AA scan.
