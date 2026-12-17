@@ -6,7 +6,7 @@
    3. Taste dials and a roast bar on coffee cards
    4. Framed hero with the header underneath, plus a multi-color intro sentence
    5. Subscription cards floating on a dark band, small tag buttons, a round sticker
-   Madcap stays Madcap: black, cream, orchid, square edges, Barlow.
+   Madcap stays Madcap: black, cream, square edges, Barlow. Orchid only on the nav underline.
    Extra colors come from Madcap's own bag labels and only fill small tags. */
 
 /* ---------- Mono font (IBM Plex Mono, OFL, bundled) ---------- */
@@ -41,8 +41,8 @@
   --roast-light: var(--cream-300);
   --roast-dark: var(--espresso-900);
 
-  /* Intro sentence highlight. orchid-700 is 5.3:1 on white; orchid-400 only as a line */
-  --text-highlight: var(--orchid-700);
+  /* Intro sentence highlight: espresso ink on a cream marker (toned down from orchid) */
+  --text-highlight: var(--espresso-900);
 }
 @media (max-width: 640px) { :root { --frame-width: 8px; } }
 
@@ -117,8 +117,8 @@
   text-align: center;
   padding: 10px;
   border-radius: var(--rounded-round);
-  background: var(--accent-primary);
-  color: var(--text-primary);
+  background: var(--background-inverse);
+  color: var(--text-inverse);
   font-family: var(--font-family-mono);
   font-weight: 600;
   font-size: 11px;
@@ -127,7 +127,7 @@
   text-transform: uppercase;
   transform: rotate(-12deg);
   z-index: 1; /* above the zoomed photo */
-  outline: 1px dashed rgb(0 0 0 / 0.35);
+  outline: 1px dashed rgb(255 255 255 / 0.45);
   outline-offset: -6px;
 }
 
@@ -169,7 +169,7 @@
 .coffee:hover .coffee-well img { transform: scale(1.36); }
 .coffee-top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--gap-sm); }
 .coffee-name { font-weight: 600; font-size: 20px; line-height: 24px; letter-spacing: 0.2px; }
-.coffee-name a:hover { text-decoration: underline; text-decoration-color: var(--accent-primary); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.coffee-name a:hover { text-decoration: underline; text-decoration-color: var(--text-primary); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .coffee-origin { margin-top: -6px; }
 .coffee-notes { color: var(--text-secondary); }
 .coffee-actions { display: flex; flex-direction: column; align-items: flex-start; gap: var(--inset-md); margin-top: var(--gap-xs); }
@@ -238,7 +238,7 @@
 /* ---------- 4. Framed hero (home) ---------- */
 .frame {
   padding: var(--frame-width);
-  background: var(--accent-primary); /* orchid as a thick line */
+  background: var(--cream-200); /* warm cream mat, like a print frame */
 }
 .frame-inner {
   position: relative;
@@ -294,11 +294,16 @@
   border-bottom: var(--border-width-default) solid var(--border-default);
 }
 .intro-text { max-width: 940px; font-weight: 600; font-size: 40px; line-height: 48px; letter-spacing: 0.2px; }
-.hl { color: var(--text-highlight); }
+.hl {
+  color: var(--text-highlight);
+  background: linear-gradient(transparent 58%, var(--cream-300) 58%, var(--cream-300) 92%, transparent 92%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
 .hl-line {
   text-decoration: underline;
-  text-decoration-color: var(--accent-primary);
-  text-decoration-thickness: 6px;
+  text-decoration-color: var(--text-primary);
+  text-decoration-thickness: 2px;
   text-underline-offset: 4px;
   text-decoration-skip-ink: none;
 }
