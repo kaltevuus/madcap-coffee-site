@@ -712,3 +712,26 @@ Added three pages people need after they sign up, built phone first from this sy
    - A favicon and a description on every page.
 
    Checked at 320, 375 and 390 wide: no sideways scrolling, no text under 12px, and 0 violations in an automated WCAG 2.2 AA scan.
+
+---
+
+## Little Amps remix (branch `little-amps-remix`, Dec 2026)
+
+A side experiment, not part of the graded labs. It borrows **patterns** from [littleampscoffee.com](https://littleampscoffee.com/) (no artwork, logos or illustrations) and keeps Madcap's black, cream, orchid and square edges. Everything lives in `css/remix.css` and `js/remix.js`, loaded last on every page, so `main` is untouched.
+
+| Borrowed from Little Amps | How it shows up here |
+|---|---|
+| Typewriter-style labels | IBM Plex Mono (OFL, bundled) for nav, buttons, eyebrows, chips, breadcrumbs, prices, table labels and order numbers. Headings and body stay Barlow |
+| Header split into cells | 1px `line` rules either side of the nav. Current page keeps the 3px orchid underline |
+| Hairline product grid | Coffee cards sit in columns divided by 1px rules, with a tinted image well (#E8E5DE, the bag photos' own backdrop) |
+| Taste icons on cards | Three dials: **sweetness, acidity, body**, rated 1 to 5. These come straight from Madcap's own bag labels. Each has a visible label and screen-reader text ("Acidity: 2 of 5") |
+| Roast bar | 6px bar from `cream-300` to `espresso` with a round marker, plus a text label ("Light roast"), so it never relies on the bar alone. *Roast levels are a guess. Confirm with Madcap* |
+| Framed hero, header underneath | Home only: 12px orchid frame (8px on phones) around the box photo, white headline on a dark scrim (sub line measured at 4.6:1 or better), featured Blends card bottom right. The header comes after the hero and sticks once you scroll |
+| Multi-color intro sentence | One big sentence with phrases in `orchid-700` text (5.3:1) or with a 6px orchid underline |
+| Plan cards floating on a band | Home: two plan cards on an `espresso` band. Subscriptions: the same cards on the box photo with a 72% dark scrim, as the page hero. Each card carries its own reminder line, so the way out stays next to the way in |
+| Small colored tag buttons | Mono tag buttons. "Add to cart" on each coffee uses that coffee's bag label color (Bolt yellow, Day Dream pink, Hunapu purple, Karinga lilac), all 5.9:1 or better. 44px tap area kept with an invisible `::after` |
+| Round sticker | One orchid "House blend" sticker on Bolt (true to its label) |
+
+**Also new:** the product page lists the coffees in that subscription right now, with dials and roast bars, below Subscribe (so the chips still sit above the fold on phones). The coffee someone came from is highlighted. Saved coffees on the Account page get their dials too.
+
+**Rules this branch bends on purpose:** a gradient (roast bar, hero scrim), round shapes beyond the cart badge (dials, sticker, roast marker), colors outside the palette (bag label colors, tag fills only), and the orchid frame (orchid is still only ever a line, just a thick one).

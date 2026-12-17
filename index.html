@@ -11,10 +11,31 @@
   <link rel="stylesheet" href="vendor/fontawesome/css/solid.min.css">
   <link rel="stylesheet" href="css/styles.css?v=3">
   <link rel="stylesheet" href="css/cart.css?v=2">
+  <link rel="stylesheet" href="css/remix.css?v=1">
 </head>
 <body>
   <p class="student-notice" role="note"><span class="notice-long">Student project for a graphic design class at Kendall College of Art and Design. Not affiliated with or endorsed by Madcap Coffee. This is not a real store, and nothing can be ordered here.</span><span class="notice-short">Student project. Not affiliated with Madcap Coffee, and nothing can be ordered here.</span></p>
-  <header class="site-header">
+  <section class="frame" aria-labelledby="promo-title">
+    <div class="frame-inner">
+      <div>
+        <img class="hero-logo" src="images/madcap-logo.png" alt="" width="156" height="20">
+        <h1 class="hero-title" id="promo-title">Stop thinking about reordering</h1>
+        <p class="body-default hero-sub">Fresh coffee on your schedule. Skip, pause or cancel anytime.</p>
+      </div>
+      <aside class="feature" aria-label="Featured subscription">
+        <img class="feature-img" src="images/blends-subscription-square.jpg" alt="" width="320" height="320">
+        <div class="feature-text">
+          <p class="tag label-eyebrow">Good place to start</p>
+          <div class="plan-top" style="width:100%"><p class="heading-subsection">Blends Subscription</p><p class="body-small mono nowrap" data-price>From $19.00</p></div>
+          <p class="body-small text-secondary">Tastes like: chocolate · caramel · nuts</p>
+          <p class="feature-safe body-small"><i class="fa-solid fa-forward" aria-hidden="true"></i><span>We email you 3 days before each bag. Skip, pause or cancel anytime.</span></p>
+          <a class="tag-button" href="subscriptions.html">Explore subscriptions<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <header class="site-header site-header--sticky">
     <a class="logo" href="index.html"><img src="images/madcap-logo.png" alt="Madcap Coffee home" width="156" height="20"></a>
     <nav class="nav label-nav" aria-label="Main">
       <a href="index.html#shop-coffee">Shop</a>
@@ -30,54 +51,165 @@
   </header>
 
   <main class="page page--home">
-    <section class="promo" aria-labelledby="promo-title">
-      <div class="promo-copy">
-        <p class="label-eyebrow text-secondary nowrap">Coffee subscriptions</p>
-        <h1 class="display-page-title text-brand" id="promo-title">Stop thinking about reordering</h1>
-        <p class="body-default text-secondary">Fresh coffee on your schedule. Skip, pause or cancel anytime.</p>
-        <div class="button-row">
-          <a class="button button--primary label-button" href="subscriptions.html">Explore subscriptions</a>
-          <a class="button button--secondary label-button" href="#shop-coffee">Shop all coffee</a>
-        </div>
-      </div>
+    <section class="intro" aria-label="About Madcap">
+      <p class="intro-text">At Madcap we roast for <span class="hl">the cup you actually drink</span>, ship it <span class="hl-line">on your schedule</span>, and let you <span class="hl">skip, pause or cancel anytime</span>, from <span class="hl-line">Grand Rapids</span> to your door.</p>
+      <p class="intro-stamp caption mono-upper"><i class="fa-solid fa-bolt bolt" aria-hidden="true"></i>Roasted in<br>Grand Rapids, MI</p>
     </section>
 
     <section class="shop" id="shop-coffee" aria-labelledby="shop-title">
-      <h2 class="heading-section nowrap" id="shop-title">Shop coffee</h2>
-      <div class="cards">
-        <article class="card">
-          <img class="card-image" src="images/bolt.jpg" alt="Bolt 8 oz bag" width="640" height="400" loading="lazy">
-          <h3 class="label-product nowrap">Bolt</h3>
-          <p class="body-small text-primary nowrap">$19.00</p>
-          <button type="button" class="button button--secondary label-button card-add" data-add-bag="Bolt" aria-label="Add a bag of Bolt to cart">Add to cart</button>
-          <a class="text-link label-button" href="product.html?sub=blends&amp;from=Bolt"><span class="text-link-label">In the Blends subscription</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      <div class="shop-head">
+        <h2 class="heading-section nowrap" id="shop-title">Shop coffee</h2>
+        <p class="caption mono-upper text-tertiary">Taste ratings from our bag labels · 1 to 5</p>
+      </div>
+      <div class="coffee-grid">
+        <article class="coffee">
+          <div class="coffee-well">
+            <span class="sticker">House blend</span>
+            <img src="images/bolt.jpg" alt="Bolt 8 oz bag" width="640" height="400" loading="lazy">
+          </div>
+          <div class="coffee-top">
+            <h3 class="coffee-name">Bolt</h3>
+            <p class="body-small mono nowrap" data-price>$19.00</p>
+          </div>
+          <p class="caption mono-upper text-tertiary coffee-origin">Latin America · House blend</p>
+          <ul class="dials"><li class="dial"><span class="dial-face" style="--v:3" aria-hidden="true"></span><span class="dial-label">Sweetness<span class="sr-only">: 3 of 5</span></span></li><li class="dial"><span class="dial-face" style="--v:2" aria-hidden="true"></span><span class="dial-label">Acidity<span class="sr-only">: 2 of 5</span></span></li><li class="dial"><span class="dial-face" style="--v:4" aria-hidden="true"></span><span class="dial-label">Body<span class="sr-only">: 4 of 5</span></span></li></ul>
+          <p class="body-small coffee-notes">Notes: deep, chocolate, syrupy</p>
+          <div class="roast"><span class="roast-track" style="--roast:62%" aria-hidden="true"></span><p class="caption roast-label">Medium roast</p></div>
+          <div class="coffee-actions">
+            <button type="button" class="tag-button tag-button--bolt card-add" data-add-bag="Bolt" aria-label="Add a bag of Bolt to cart"><i class="fa-solid fa-plus" aria-hidden="true"></i>Add to cart</button>
+            <a class="text-link label-button" href="product.html?sub=blends&amp;from=Bolt"><span class="text-link-label">In the Blends subscription</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
         </article>
-        <article class="card">
-          <img class="card-image" src="images/day-dream.jpg" alt="Day Dream 8 oz bag" width="640" height="400" loading="lazy">
-          <h3 class="label-product nowrap">Day Dream</h3>
-          <p class="body-small text-primary nowrap">$20.00</p>
-          <button type="button" class="button button--secondary label-button card-add" data-add-bag="Day Dream" aria-label="Add a bag of Day Dream to cart">Add to cart</button>
-          <a class="text-link label-button" href="product.html?sub=blends&amp;from=Day%20Dream"><span class="text-link-label">In the Blends subscription</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <article class="coffee">
+          <div class="coffee-well">
+            <img src="images/day-dream.jpg" alt="Day Dream 8 oz bag" width="640" height="400" loading="lazy">
+          </div>
+          <div class="coffee-top">
+            <h3 class="coffee-name">Day Dream</h3>
+            <p class="body-small mono nowrap" data-price>$20.00</p>
+          </div>
+          <p class="caption mono-upper text-tertiary coffee-origin">East Africa · Blend</p>
+          <ul class="dials"><li class="dial"><span class="dial-face" style="--v:3" aria-hidden="true"></span><span class="dial-label">Sweetness<span class="sr-only">: 3 of 5</span></span></li><li class="dial"><span class="dial-face" style="--v:4" aria-hidden="true"></span><span class="dial-label">Acidity<span class="sr-only">: 4 of 5</span></span></li><li class="dial"><span class="dial-face" style="--v:2" aria-hidden="true"></span><span class="dial-label">Body<span class="sr-only">: 2 of 5</span></span></li></ul>
+          <p class="body-small coffee-notes">Notes: floral, stone fruit, citrus</p>
+          <div class="roast"><span class="roast-track" style="--roast:28%" aria-hidden="true"></span><p class="caption roast-label">Light roast</p></div>
+          <div class="coffee-actions">
+            <button type="button" class="tag-button tag-button--daydream card-add" data-add-bag="Day Dream" aria-label="Add a bag of Day Dream to cart"><i class="fa-solid fa-plus" aria-hidden="true"></i>Add to cart</button>
+            <a class="text-link label-button" href="product.html?sub=blends&amp;from=Day%20Dream"><span class="text-link-label">In the Blends subscription</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
         </article>
-        <article class="card">
-          <img class="card-image" src="images/hunapu.jpg" alt="Hunapu 8 oz bag" width="640" height="400" loading="lazy">
-          <h3 class="label-product nowrap">Hunapu</h3>
-          <p class="body-small text-primary nowrap">$24.00</p>
-          <button type="button" class="button button--secondary label-button card-add" data-add-bag="Hunapu" aria-label="Add a bag of Hunapu to cart">Add to cart</button>
-          <a class="text-link label-button" href="product.html?sub=single-origin&amp;from=Hunapu"><span class="text-link-label">In the Single Origin subscription</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <article class="coffee">
+          <div class="coffee-well">
+            <img src="images/hunapu.jpg" alt="Hunapu 8 oz bag" width="640" height="400" loading="lazy">
+          </div>
+          <div class="coffee-top">
+            <h3 class="coffee-name">Hunapu</h3>
+            <p class="body-small mono nowrap" data-price>$24.00</p>
+          </div>
+          <p class="caption mono-upper text-tertiary coffee-origin">Antigua, Guatemala</p>
+          <ul class="dials"><li class="dial"><span class="dial-face" style="--v:4" aria-hidden="true"></span><span class="dial-label">Sweetness<span class="sr-only">: 4 of 5</span></span></li><li class="dial"><span class="dial-face" style="--v:3" aria-hidden="true"></span><span class="dial-label">Acidity<span class="sr-only">: 3 of 5</span></span></li><li class="dial"><span class="dial-face" style="--v:3" aria-hidden="true"></span><span class="dial-label">Body<span class="sr-only">: 3 of 5</span></span></li></ul>
+          <p class="body-small coffee-notes">Notes: blueberry, lime zest, vanilla</p>
+          <div class="roast"><span class="roast-track" style="--roast:32%" aria-hidden="true"></span><p class="caption roast-label">Light roast</p></div>
+          <div class="coffee-actions">
+            <button type="button" class="tag-button tag-button--hunapu card-add" data-add-bag="Hunapu" aria-label="Add a bag of Hunapu to cart"><i class="fa-solid fa-plus" aria-hidden="true"></i>Add to cart</button>
+            <a class="text-link label-button" href="product.html?sub=single-origin&amp;from=Hunapu"><span class="text-link-label">In the Single Origin subscription</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
         </article>
-        <article class="card">
-          <img class="card-image" src="images/karinga.jpg" alt="Karinga 8 oz bag" width="640" height="400" loading="lazy">
-          <h3 class="label-product nowrap">Karinga</h3>
-          <p class="body-small text-primary nowrap">$22.00</p>
-          <button type="button" class="button button--secondary label-button card-add" data-add-bag="Karinga" aria-label="Add a bag of Karinga to cart">Add to cart</button>
-          <a class="text-link label-button" href="product.html?sub=single-origin&amp;from=Karinga"><span class="text-link-label">In the Single Origin subscription</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <article class="coffee">
+          <div class="coffee-well">
+            <img src="images/karinga.jpg" alt="Karinga 8 oz bag" width="640" height="400" loading="lazy">
+          </div>
+          <div class="coffee-top">
+            <h3 class="coffee-name">Karinga</h3>
+            <p class="body-small mono nowrap" data-price>$22.00</p>
+          </div>
+          <p class="caption mono-upper text-tertiary coffee-origin">Kiambu, Kenya</p>
+          <ul class="dials"><li class="dial"><span class="dial-face" style="--v:4" aria-hidden="true"></span><span class="dial-label">Sweetness<span class="sr-only">: 4 of 5</span></span></li><li class="dial"><span class="dial-face" style="--v:3" aria-hidden="true"></span><span class="dial-label">Acidity<span class="sr-only">: 3 of 5</span></span></li><li class="dial"><span class="dial-face" style="--v:4" aria-hidden="true"></span><span class="dial-label">Body<span class="sr-only">: 4 of 5</span></span></li></ul>
+          <p class="body-small coffee-notes">Notes: black cherry, nectarine, blood orange</p>
+          <div class="roast"><span class="roast-track" style="--roast:22%" aria-hidden="true"></span><p class="caption roast-label">Light roast</p></div>
+          <div class="coffee-actions">
+            <button type="button" class="tag-button tag-button--karinga card-add" data-add-bag="Karinga" aria-label="Add a bag of Karinga to cart"><i class="fa-solid fa-plus" aria-hidden="true"></i>Add to cart</button>
+            <a class="text-link label-button" href="product.html?sub=single-origin&amp;from=Karinga"><span class="text-link-label">In the Single Origin subscription</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
         </article>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="band-title">
+      <div class="band-head">
+        <p class="label-eyebrow">Coffee subscriptions</p>
+        <h2 class="heading-section" id="band-title">Coffee on your schedule</h2>
+        <p class="body-default">Pick a subscription and how often it ships. New to specialty coffee? Start with Blends. Like something different each time? Go Single Origin.</p>
+      </div>
+      <div class="band-cards">
+        <article class="plan">
+          <div class="plan-well"><img src="images/blends-subscription.jpg" alt="Blends Subscription bag" width="1300" height="1120" loading="lazy"></div>
+          <p class="tag label-eyebrow">Good place to start</p>
+          <div class="plan-top"><h3 class="heading-subsection">Blends</h3><p class="body-small mono nowrap" data-price>From $19.00</p></div>
+          <p class="caption mono-upper text-tertiary plan-sub">Everyday blends</p>
+          <p class="body-small text-secondary">Our everyday coffees. Balanced and smooth, close to the coffee you already drink.</p>
+          <p class="body-small text-primary">Tastes like: chocolate · caramel · nuts</p>
+          <p class="plan-safe body-small"><i class="fa-solid fa-forward" aria-hidden="true"></i><span>We email you 3 days before each bag. Skip it right from that email.</span></p>
+          <a class="button button--primary label-button" href="product.html?sub=blends">Choose Blends</a>
+        </article>
+        <article class="plan">
+          <div class="plan-well"><img src="images/single-origin-subscription.jpg" alt="Single Origin Subscription bag" width="1300" height="1120" loading="lazy"></div>
+          <div class="plan-top"><h3 class="heading-subsection">Single Origin</h3><p class="body-small mono nowrap" data-price>From $23.00</p></div>
+          <p class="caption mono-upper text-tertiary plan-sub">A new farm each bag</p>
+          <p class="body-small text-secondary">Coffee from one farm or region, a different one each bag. Brighter and often fruity.</p>
+          <p class="body-small text-primary">Tastes like: fruit · florals · changes every bag</p>
+          <p class="plan-safe body-small"><i class="fa-solid fa-forward" aria-hidden="true"></i><span>We email you 3 days before each bag. Skip it right from that email.</span></p>
+          <a class="button button--secondary label-button" href="product.html?sub=single-origin">Choose Single Origin</a>
+        </article>
+      </div>
+      <div class="band-foot">
+        <a class="tag-button tag-button--light" href="subscriptions.html">Compare subscriptions<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <button type="button" class="text-link label-button" data-open-drawer aria-controls="skip-drawer" aria-haspopup="dialog"><span class="text-link-label">How skipping works</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
       </div>
     </section>
   </main>
 
+  <div class="overlay" data-close-drawer hidden></div>
+  <div class="drawer" id="skip-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-top">
+      <h2 class="heading-section" id="drawer-title">How skipping works</h2>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <span class="step-num label-button">1</span>
+        <div class="step-text">
+          <p class="heading-subsection nowrap">We remind you before each bag ships</p>
+          <p class="body-small text-secondary">An email 3 days before shipping. It says which coffee is coming, so you're never caught off guard.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-num label-button">2</span>
+        <div class="step-text">
+          <p class="heading-subsection nowrap">Skip it or push it back</p>
+          <p class="body-small text-secondary">Tap Skip in that email, or go to Account › Subscription. One click either way.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-num label-button">3</span>
+        <div class="step-text">
+          <p class="heading-subsection nowrap">Pause or change how often</p>
+          <p class="body-small text-secondary">Drinking less lately? Pause, or switch to a slower schedule.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-num label-button">4</span>
+        <div class="step-text">
+          <p class="heading-subsection nowrap">Cancel anytime</p>
+          <p class="body-small text-secondary">Right from Account › Subscription.</p>
+        </div>
+      </li>
+    </ol>
+    <button type="button" class="button button--primary button--block label-button" data-close-drawer>Got it, back to my coffee</button>
+  </div>
+
+
   <script src="js/cart.js?v=2"></script>
   <script src="js/main.js?v=4"></script>
+  <script src="js/remix.js?v=1"></script>
 </body>
 </html>

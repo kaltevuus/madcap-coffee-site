@@ -1,0 +1,496 @@
+/* Little Amps remix (branch: little-amps-remix)
+   A "Madcap with a twist" layer, loaded last on every page.
+   Borrowed from littleampscoffee.com as patterns only (no artwork):
+   1. Mono labels and a header split by hairlines
+   2. Hairline-ruled card grid with tinted image wells
+   3. Taste dials and a roast bar on coffee cards
+   4. Framed hero with the header underneath, plus a multi-color intro sentence
+   5. Subscription cards floating on a dark band, small tag buttons, a round sticker
+   Madcap stays Madcap: black, cream, orchid, square edges, Barlow.
+   Extra colors come from Madcap's own bag labels and only fill small tags. */
+
+/* ---------- Mono font (IBM Plex Mono, OFL, bundled) ---------- */
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"),
+       url("../fonts/ibm-plex-mono-latin-500-normal.woff") format("woff");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2"),
+       url("../fonts/ibm-plex-mono-latin-600-normal.woff") format("woff");
+}
+
+:root {
+  --font-family-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --frame-width: 12px;
+
+  /* Bag label colors, sampled from Madcap's own packaging. Tag fills only. */
+  --bag-bolt: #E8C547;      /* black text 13:1 */
+  --bag-daydream: #EBC7CB;  /* black text 14:1 */
+  --bag-hunapu: #6F55B0;    /* white text 5.9:1 */
+  --bag-karinga: #A88FC7;   /* black text 7.6:1 */
+
+  /* Roast bar: cream to espresso */
+  --roast-light: var(--cream-300);
+  --roast-dark: var(--espresso-900);
+
+  /* Intro sentence highlight. orchid-700 is 5.3:1 on white; orchid-400 only as a line */
+  --text-highlight: var(--orchid-700);
+}
+@media (max-width: 640px) { :root { --frame-width: 8px; } }
+
+/* ---------- 1. Mono labels ---------- */
+.label-nav, .label-button, .label-eyebrow, .label-product, .label-tab, .caption,
+.mono, [data-price], .cart-price, .total-row dd, .minicart-total {
+  font-family: var(--font-family-mono);
+}
+.label-button { font-size: 13px; letter-spacing: 0.04em; }
+.label-nav { font-size: 13px; letter-spacing: 0.04em; font-weight: 500; }
+.label-eyebrow { letter-spacing: 0.08em; font-weight: 500; }
+.label-product { letter-spacing: 0.02em; }
+.mono { font-weight: 500; letter-spacing: 0.02em; }
+.mono-upper { text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* Header split into cells by hairlines, like a mixing desk */
+.site-header { align-items: stretch; }
+.site-header > .logo { align-self: center; }
+.site-header .nav {
+  align-items: center;
+  align-self: stretch;
+  padding: 0 var(--grid-gutter);
+  border-left: var(--border-width-default) solid var(--border-default);
+  border-right: var(--border-width-default) solid var(--border-default);
+}
+.site-header .header-icons { align-items: center; }
+.nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--accent-primary);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+/* ---------- Small tag buttons ---------- */
+.tag-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-xs);
+  padding: 5px 9px;
+  font-family: var(--font-family-mono);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: var(--background-inverse);
+  color: var(--text-inverse);
+  border: var(--border-width-default) solid var(--border-strong);
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+.tag-button::after { content: ""; position: absolute; inset: -14px -6px; } /* 44px tap area */
+.tag-button:hover { transform: translateY(-2px); }
+.tag-button--light { background: var(--background-primary); color: var(--text-primary); }
+.tag-button--bolt { background: var(--bag-bolt); color: var(--text-primary); }
+.tag-button--daydream { background: var(--bag-daydream); color: var(--text-primary); }
+.tag-button--hunapu { background: var(--bag-hunapu); color: var(--text-inverse); }
+.tag-button--karinga { background: var(--bag-karinga); color: var(--text-primary); }
+.tag-button .fa-solid { font-size: 11px; }
+
+/* Round sticker on an image well */
+.sticker {
+  position: absolute;
+  top: var(--inset-md);
+  left: var(--inset-md);
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+  border-radius: var(--rounded-round);
+  background: var(--accent-primary);
+  color: var(--text-primary);
+  font-family: var(--font-family-mono);
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: rotate(-12deg);
+  outline: 1px dashed rgb(0 0 0 / 0.35);
+  outline-offset: -6px;
+}
+
+/* ---------- 2 + 3. Hairline coffee grid, dials, roast bar ---------- */
+.shop-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--inset-md); }
+.coffee-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 calc(-1 * var(--spacing-24)); /* equal padding in every cell; the rules run a little past the text edge */
+  border-top: var(--border-width-default) solid var(--border-default);
+  border-bottom: var(--border-width-default) solid var(--border-default);
+}
+.coffee {
+  display: flex;
+  flex-direction: column;
+  gap: var(--inset-sm);
+  padding: var(--spacing-24) var(--spacing-24) var(--spacing-30);
+  border-left: var(--border-width-default) solid var(--border-default);
+  min-width: 0;
+}
+.coffee:first-child { border-left: 0; }
+.coffee-well {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #E8E5DE; /* matches the bag photos' backdrop */
+  margin-bottom: var(--gap-xs);
+}
+.coffee-well img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+  transform: scale(1.3);
+  transition: transform 0.3s ease;
+}
+.coffee:hover .coffee-well img { transform: scale(1.36); }
+.coffee-top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--gap-sm); }
+.coffee-name { font-weight: 600; font-size: 20px; line-height: 24px; letter-spacing: 0.2px; }
+.coffee-name a:hover { text-decoration: underline; text-decoration-color: var(--accent-primary); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.coffee-origin { margin-top: -6px; }
+.coffee-notes { color: var(--text-secondary); }
+.coffee-actions { display: flex; flex-direction: column; align-items: flex-start; gap: var(--inset-md); margin-top: var(--gap-xs); }
+
+/* Dials: sweetness, acidity, body, 1 to 5 (from Madcap's bag labels) */
+.dials { display: flex; gap: var(--inset-md); list-style: none; }
+.dial { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.dial-face {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--rounded-round);
+  border: 1.5px solid var(--icon-primary);
+  /* tick ring: 5 ticks around the bottom-open arc */
+  background:
+    radial-gradient(circle, var(--background-primary) 0 7.5px, transparent 8px),
+    conic-gradient(from -135deg, var(--icon-primary) 0 4deg, transparent 4deg 67.5deg, var(--icon-primary) 67.5deg 71.5deg, transparent 71.5deg 135deg, var(--icon-primary) 135deg 139deg, transparent 139deg 202.5deg, var(--icon-primary) 202.5deg 206.5deg, transparent 206.5deg 270deg, var(--icon-primary) 270deg 274deg, transparent 274deg);
+}
+.dial-face::before { /* hub */
+  content: "";
+  position: absolute;
+  inset: calc(50% - 2.5px);
+  border-radius: var(--rounded-round);
+  background: var(--icon-primary);
+}
+.dial-face::after { /* pointer: 1 = -135deg, 5 = +135deg */
+  content: "";
+  position: absolute;
+  left: calc(50% - 1px);
+  top: 2px;
+  width: 2px;
+  height: 10px;
+  background: var(--icon-primary);
+  transform-origin: 50% 9.5px;
+  transform: rotate(calc(-135deg + (var(--v, 3) - 1) * 67.5deg));
+}
+.dial-label {
+  font-family: var(--font-family-mono);
+  font-size: 10px;
+  line-height: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.roast { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.roast-track {
+  position: relative;
+  height: 6px;
+  background: linear-gradient(90deg, var(--roast-light), var(--roast-dark));
+}
+.roast-track::after { /* marker */
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: var(--roast, 50%);
+  width: 12px;
+  height: 12px;
+  transform: translate(-50%, -50%);
+  border-radius: var(--rounded-round);
+  background: var(--background-primary);
+  border: 2px solid var(--icon-primary);
+}
+.roast-label { color: var(--text-secondary); }
+
+/* ---------- 4. Framed hero (home) ---------- */
+.frame {
+  padding: var(--frame-width);
+  background: var(--accent-primary); /* orchid as a thick line */
+}
+.frame-inner {
+  position: relative;
+  min-height: min(78vh, 720px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--spacing-30);
+  padding: var(--spacing-55);
+  background: var(--neutral-900) url("../images/subscription-box.jpg") center 62% / cover no-repeat;
+  color: var(--text-inverse);
+  isolation: isolate;
+}
+.frame-inner::before { /* keeps the white headline readable over the photo */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgb(10 10 10 / 0.72) 0%, rgb(10 10 10 / 0.6) 28%, rgb(10 10 10 / 0) 52%),
+    linear-gradient(180deg, rgb(10 10 10 / 0.45) 0%, rgb(10 10 10 / 0) 40%);
+}
+.hero-logo { display: block; width: 300px; max-width: 70%; height: auto; filter: invert(1); }
+.hero-title { max-width: 12ch; font-weight: 600; font-size: 64px; line-height: 64px; letter-spacing: 0.5px; margin-top: var(--spacing-24); }
+.hero-sub { margin-top: var(--inset-md); max-width: 34ch; color: rgb(255 255 255 / 0.9); }
+
+/* Featured card in the hero's bottom-right corner */
+.feature {
+  align-self: flex-end;
+  width: 440px;
+  max-width: 100%;
+  display: flex;
+  gap: var(--inset-lg);
+  padding: var(--inset-lg);
+  background: var(--background-brand-subtle);
+  color: var(--text-primary);
+}
+.feature-img { flex: none; width: 112px; height: 112px; object-fit: cover; background: var(--background-secondary); }
+.feature-text { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: var(--gap-sm); align-items: flex-start; }
+.feature-safe { display: flex; gap: var(--gap-sm); align-items: flex-start; }
+.feature-safe .fa-solid { line-height: 20px; font-size: 13px; }
+
+/* Header sits under the hero on the home page and sticks once you scroll */
+.site-header--sticky { position: sticky; top: 0; z-index: 8; }
+
+/* Multi-color intro sentence */
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--spacing-55);
+  padding-bottom: var(--spacing-30);
+  border-bottom: var(--border-width-default) solid var(--border-default);
+}
+.intro-text { max-width: 940px; font-weight: 600; font-size: 40px; line-height: 48px; letter-spacing: 0.2px; }
+.hl { color: var(--text-highlight); }
+.hl-line {
+  text-decoration: underline;
+  text-decoration-color: var(--accent-primary);
+  text-decoration-thickness: 6px;
+  text-underline-offset: 4px;
+  text-decoration-skip-ink: none;
+}
+.intro-stamp { flex: none; text-align: right; color: var(--text-tertiary); }
+.intro-stamp .bolt { display: block; font-size: 40px; color: var(--icon-primary); margin-bottom: var(--gap-sm); }
+
+/* ---------- 5. Subscription band ---------- */
+.band {
+  position: relative;
+  /* full bleed out of the centered page */
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: var(--spacing-72) max(var(--page-margin), calc((100vw - var(--page-max)) / 2 + var(--page-margin)));
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-30);
+  background: var(--background-action-brand); /* espresso: Madcap's home subscription color */
+  color: var(--text-inverse);
+  isolation: isolate;
+}
+.band--photo { background: var(--neutral-900) url("../images/subscription-box.jpg") center 55% / cover no-repeat; }
+.band--photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(20 18 16 / 0.72);
+}
+@media (min-width: 1025px) {
+  .band {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--spacing-55);
+    row-gap: var(--spacing-30);
+  }
+  .band-head { grid-column: 1; grid-row: 1; }
+  .band-foot { grid-column: 1; grid-row: 2; align-self: start; flex-direction: column; align-items: flex-start; }
+  .band-cards { grid-column: 2; grid-row: 1 / span 2; }
+  .band-cards .plan { flex: 1 1 0; }
+}
+.band-head { display: flex; flex-direction: column; gap: var(--inset-md); max-width: 650px; }
+.band-head .label-eyebrow, .band-head .body-default { color: rgb(255 255 255 / 0.85); }
+.band-head .heading-section, .band-head .display-page-title { color: var(--text-inverse); }
+.band-cards { display: flex; gap: var(--inset-lg); align-items: stretch; }
+.plan {
+  flex: 0 1 400px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--inset-sm);
+  padding: var(--inset-lg);
+  background: var(--background-brand-subtle);
+  color: var(--text-primary);
+}
+.plan-well { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #E8E5DE; margin-bottom: var(--gap-sm); }
+.plan-well img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.plan-top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--gap-sm); }
+.plan-sub { margin-top: -6px; }
+.plan-safe { display: flex; gap: var(--gap-sm); align-items: flex-start; padding-top: var(--inset-sm); border-top: var(--border-width-default) solid var(--border-default); margin-top: auto; }
+.plan-safe .fa-solid { line-height: 20px; font-size: 13px; }
+.plan .button { align-self: flex-start; }
+.plan .tag { align-self: flex-start; }
+.band-foot { display: flex; flex-wrap: wrap; gap: var(--inset-lg); align-items: center; }
+.band-foot .body-small { color: rgb(255 255 255 / 0.85); }
+.band .text-link, .band .text-link .fa-solid { color: var(--text-inverse); }
+.band :focus-visible { outline-color: var(--neutral-0); }
+
+/* Subscriptions page: "Know the way out" as a hairline grid */
+.exit-strip--ruled { padding: var(--spacing-30) 0; background: none; border-bottom: var(--border-width-default) solid var(--border-default); }
+.exit-strip--ruled .exit-items { gap: 0; }
+.exit-strip--ruled .exit-item { padding: var(--inset-md) var(--spacing-24); border-left: var(--border-width-default) solid var(--border-default); }
+.exit-strip--ruled .exit-item:first-child { border-left: 0; padding-left: 0; }
+.exit-strip--ruled .exit-icon { justify-content: flex-start; font-size: 22px; margin-bottom: var(--gap-xs); }
+.exit-strip--ruled .exit-num { color: var(--text-tertiary); }
+
+/* ---------- Product page ---------- */
+.product-image { border: var(--border-width-default) solid var(--border-default); }
+.lineup { width: 100%; display: flex; flex-direction: column; gap: var(--inset-md); padding-top: var(--inset-lg); border-top: var(--border-width-default) solid var(--border-default); }
+.lineup-list { list-style: none; display: flex; flex-direction: column; }
+.lineup-item {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: var(--inset-md);
+  align-items: center;
+  padding: var(--inset-md) 0;
+  border-bottom: var(--border-width-default) solid var(--border-default);
+}
+.lineup-item:first-child { border-top: var(--border-width-default) solid var(--border-default); }
+.lineup-thumb { width: 72px; height: 72px; object-fit: cover; object-position: center; background: #E8E5DE; }
+.lineup-text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.lineup-row { display: flex; justify-content: space-between; align-items: center; gap: var(--inset-md); flex-wrap: wrap; }
+.lineup-item.is-from { background: var(--background-brand-subtle); box-shadow: -12px 0 0 var(--background-brand-subtle), 12px 0 0 var(--background-brand-subtle); }
+
+/* ---------- Lab 18 pages: a few touches ---------- */
+.summary-row dt { font-family: var(--font-family-mono); text-transform: uppercase; letter-spacing: 0.06em; font-size: 12px; }
+.cart-badge { font-family: var(--font-family-mono); }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1024px) {
+  .coffee-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .coffee:nth-child(odd) { border-left: 0; }
+  .coffee:nth-child(n+3) { border-top: var(--border-width-default) solid var(--border-default); }
+  .band { display: flex; }
+  .hero-title { font-size: 52px; line-height: 54px; }
+  .intro-text { font-size: 32px; line-height: 40px; }
+  .exit-strip--ruled .exit-item { border-left: 0; padding-left: 0; }
+}
+
+@media (max-width: 640px) {
+  .site-header .nav { padding: 0; border: 0; }
+  .site-header { align-items: center; }
+
+  .frame-inner { min-height: 0; padding: var(--inset-lg); gap: var(--spacing-55); background-position: 62% 55%; }
+  .frame-inner::before { background: linear-gradient(180deg, rgb(10 10 10 / 0.78) 0%, rgb(10 10 10 / 0.68) 45%, rgb(10 10 10 / 0.1) 75%); }
+  .hero-logo { width: 200px; }
+  .hero-title { font-size: 36px; line-height: 40px; margin-top: var(--inset-lg); }
+  .feature { align-self: stretch; width: auto; padding: var(--inset-md); gap: var(--inset-md); }
+  .feature-img { width: 80px; height: 80px; }
+
+  .intro { flex-direction: column; align-items: flex-start; gap: var(--inset-lg); }
+  .intro-text { font-size: 26px; line-height: 34px; }
+  .intro-stamp { text-align: left; }
+  .intro-stamp .bolt { display: none; }
+
+  .coffee-grid { grid-template-columns: minmax(0, 1fr); margin: 0; }
+  .coffee, .coffee:nth-child(odd), .coffee:nth-child(even) { border-left: 0; padding: var(--spacing-24) 0; }
+  .coffee + .coffee { border-top: var(--border-width-default) solid var(--border-default); }
+  .coffee-well { aspect-ratio: 16 / 10; }
+  .coffee-well img { transform: scale(1.15); }
+  .coffee:hover .coffee-well img { transform: scale(1.2); }
+
+  .band { padding-top: var(--spacing-55); padding-bottom: var(--spacing-55); }
+  .band-cards { flex-direction: column; }
+  .plan { flex-basis: auto; }
+  .plan-well { aspect-ratio: 16 / 9; }
+
+  .lineup-item.is-from { box-shadow: -8px 0 0 var(--background-brand-subtle), 8px 0 0 var(--background-brand-subtle); }
+  .sticker { width: 66px; height: 66px; font-size: 10px; line-height: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tag-button, .coffee-well img { transition: none; }
+  .tag-button:hover { transform: none; }
+}
+
+/* Screen-reader-only text (pages.css has the same rule; repeated here for pages that don't load it) */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- Fixes after the first look ---------- */
+@media (min-width: 1025px) {
+  .band-foot { flex-direction: column; align-items: flex-start; }
+}
+.coffee-actions .text-link { display: inline; }
+.coffee-actions .text-link .fa-solid { margin-left: var(--gap-sm); }
+.shop-head { flex-wrap: wrap; }
+@media (max-width: 640px) {
+  .shop-head { flex-direction: column; align-items: flex-start; gap: var(--gap-sm); }
+}
+
+/* Subscriptions page: the photo band is the page hero */
+.page--remix-top { padding-top: 0; }
+.band--hero .display-page-title { color: var(--text-inverse); }
+.band-q { font-weight: 600; color: var(--text-inverse); }
+.band .plan .heading-subsection { color: var(--text-primary); }
+
+/* Product page lineup */
+.lineup-roast { width: 140px; }
+.lineup .dials { gap: var(--inset-sm); }
+.lineup .dial-face { width: 22px; height: 22px; }
+.lineup .dial-face::after { height: 8px; transform-origin: 50% 7.5px; }
+
+/* Account page: saved coffees as a hairline grid with dials; order numbers and prices in mono */
+.faves { gap: 0; border-top: var(--border-width-default) solid var(--border-default); border-bottom: var(--border-width-default) solid var(--border-default); }
+.fave { gap: var(--gap-sm); padding: var(--inset-lg); border-left: var(--border-width-default) solid var(--border-default); }
+.fave:first-child { border-left: 0; padding-left: 0; }
+.fave:last-child { padding-right: 0; }
+.fave-image { background: #E8E5DE; object-position: center 55%; }
+.fave .dials { margin-top: var(--gap-xs); gap: var(--inset-sm); }
+.order-right > p:first-child, .order-left > p + p { font-family: var(--font-family-mono); font-size: 13px; }
+@media (max-width: 640px) {
+  .faves { grid-template-columns: minmax(0, 1fr); }
+  .fave, .fave:first-child, .fave:last-child {
+    display: grid;
+    grid-template-columns: 80px minmax(0, 1fr);
+    column-gap: var(--inset-md);
+    row-gap: var(--gap-xs);
+    align-items: start;
+    border-left: 0;
+    padding: var(--inset-md) 0;
+  }
+  .fave > * { grid-column: 2; }
+  .fave > .fave-image { grid-column: 1; grid-row: 1 / span 3; width: 80px; height: 80px; aspect-ratio: auto; }
+  .fave + .fave { border-top: var(--border-width-default) solid var(--border-default); }
+}
+.coffee-actions .text-link { font-size: 12px; letter-spacing: 0.03em; }
