@@ -345,6 +345,34 @@ components:
   order-step-skipped:
     markerBackgroundColor: "{colors.background-disabled}"
     markerTextColor: "{colors.text-disabled}"
+
+  # Mini cart and cart (Lab 18)
+  cart-badge:
+    backgroundColor: "{colors.accent-primary}"
+    textColor: "{colors.text-primary}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.round}"
+    size: 18px
+  mini-cart:
+    backgroundColor: "{colors.background-primary}"
+    borderColor: "{colors.border-strong}"
+    borderWidth: "{border-width.default}"
+    rounded: "{rounded.card}"
+    padding: "{spacing.inset-lg}"
+    gap: "{spacing.inset-md}"
+    width: 380px
+  quantity-stepper:
+    borderColor: "{colors.border-strong}"
+    borderWidth: "{border-width.default}"
+    buttonSize: 44px
+    iconColor: "{colors.icon-primary}"
+    typography: "{typography.body-default}"
+    rounded: "{rounded.control}"
+  quantity-stepper-hover:
+    backgroundColor: "{colors.background-secondary}"
+  quantity-stepper-disabled:
+    backgroundColor: "{colors.background-disabled}"
+    iconColor: "{colors.icon-disabled}"
 ---
 
 
@@ -576,6 +604,21 @@ Pause and Cancel reuse the "How skipping works" drawer, with the same size, focu
 
 Checkout shows the saved card as text ("Visa ending 4242") with a Tag that says "Demo card", plus a body-small line saying nothing is charged. There are no card, password or address fields anywhere, and nothing is sent.
 
+### Cart (Lab 18)
+
+The cart holds one subscription and any number of single 8 oz bags (up to 9 of each coffee).
+
+- **Count badge:** an 18px round orchid badge on the header cart icon, with the number in black. It's hidden when the cart is empty. Orchid marks it, it never carries the text color, and the icon's label says the count for screen readers ("Cart, 3 items").
+- **Mini cart:** a 380px white box with a 1px border-strong edge under the cart icon. It floats over the page, so it needs a real edge even though cards don't get one. It lists each item with a 56px thumbnail, the total due today, then Checkout (Primary) and View cart (Secondary).
+  - **On a computer** it opens when you hover over the icon or tab to it, and closes when you move away, press Esc or click the close button.
+  - **After adding something** it opens on its own with a status message ("Added a bag of Bolt."), on any screen size.
+  - **On phones** the icon just goes to the cart page, because there's no hover and a tiny popup is hard to use.
+- **Cart page:** one column on phones, with the order summary in the right rail from 1025px. Each item has a 96px thumbnail, an eyebrow that says what kind of thing it is (Subscription or Single bag), the name, plain details, and its actions. The subscription shows what it costs later, has Edit (back to the product page with the same size and schedule) and Remove. Single bags get a quantity stepper and Remove. The cream skip note sits above Checkout whenever a subscription is in the cart.
+- **Quantity stepper:** two 44px square buttons around the number, inside a 1px border-strong box. Minus is disabled at 1 (use Remove instead) and plus is disabled at 9.
+- **Empty cart:** says so plainly, then offers Explore subscriptions (Primary) and Shop coffee (Secondary).
+- **Add to cart:** each coffee card on the home page has a Secondary "Add to cart" button for a single bag. Subscribe on the product page now adds the subscription to the cart and opens the mini cart, instead of going straight to checkout.
+- **Checkout** lists everything in the cart: the subscription, the single bags, and one total. With only single bags, the Pay button just says the amount, and the confirmation says "Your coffee is on its way" instead of "You're subscribed."
+
 ## Do's and Don'ts
 
 **Do**
@@ -621,6 +664,9 @@ Checkout shows the saved card as text ("Visa ending 4242") with a Tag that says 
 
 - **(Lab 18) Success color.** Still none. Status messages and done steps use a black check, so the words carry the meaning. Decide whether "confirmed" moments need a green.
 - **(Lab 18) Tag on the demo card.** The Tag rule says it's a pointer, not a status. Checkout bends that to label the demo card. Decide whether this needs its own small label style.
+- **(Lab 18) Remove uses the Text link style.** The Text link rule says not to use it for anything that changes an order. A full button on every cart row felt too heavy. Decide whether Remove needs its own quiet button style.
+- **(Lab 18) Single-bag sizes.** The cart only sells 8 oz single bags, at the prices on the home page cards. Real sizes and prices are still to come.
+- **(Lab 18) Is one more step worth it?** Subscribe used to go straight to checkout. Now it adds to the cart first, which is one more step for someone who's already nervous. Test whether people notice the mini cart and find Checkout.
 - **(Lab 18) Made up, not researched:** free shipping, being charged when each bag ships (and never for skipped bags), pause lengths of 2, 4 or 8 weeks, a skip window that closes at 11:59 pm the night before shipping, arrival two to three weekdays after shipping, the brew-method grind copy, and every name, address and order on these pages. Managing a subscription after signup still has no research behind it.
 - **(Lab 18) Next coffee after signup.** Account shows a longtime subscriber, so its next bag isn't the first coffee picked at checkout. Fine for the demo, but a real account would follow on from the order.
 
@@ -646,5 +692,6 @@ Added three pages people need after they sign up, built phone first from this sy
 3. Order status: the skip window, order steps, details, and a way to change or cancel.
 4. New components: Next-bag panel, Status message, Order steps, plus the drawer reused as the Pause and Cancel confirm step.
 5. Layout: one column on phones, with a sticky right rail from 1025px.
-6. Links: the header Account icon, Subscribe to Checkout, and Manage subscription to Account.
+6. Links: the header Account icon to Account, and Manage subscription to Account.
 7. Confirmation now shows the tasting notes from the coffee's own bag when someone came from one coffee.
+8. Cart: a count badge on the cart icon, a mini cart on hover (and after adding something), a cart page, Add to cart on the home page coffee cards, and Subscribe now adds to the cart. Checkout and the confirmation handle single bags.

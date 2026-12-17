@@ -104,6 +104,21 @@
   }
   updatePrice();
 
+  /* ---- Lab 18: coming back from the cart's Edit link keeps the chosen size and schedule ---- */
+  document.querySelectorAll("[data-chip-group]").forEach(function (group) {
+    var hidden = group.parentElement.querySelector('input[type="hidden"]');
+    if (!hidden) return;
+    var wanted = params.get(hidden.name);
+    var match = wanted && group.querySelector('.option-chip[data-value="' + wanted.replace(/"/g, "") + '"]');
+    if (!match) return;
+    group.querySelectorAll(".option-chip").forEach(function (c) {
+      c.setAttribute("aria-pressed", c === match ? "true" : "false");
+    });
+    hidden.value = wanted;
+  });
+  updatePrice();
+  updateCups();
+
   /* ---- Chips: one selected per group ---- */
   document.querySelectorAll("[data-chip-group]").forEach(function (group) {
     var hidden = group.parentElement.querySelector('input[type="hidden"]');
@@ -129,7 +144,21 @@
       if (subscribeBtn.getAttribute("aria-busy") === "true") return;
       subscribeBtn.setAttribute("aria-busy", "true");
       subscribeBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i><span>Subscribing</span>';
-      setTimeout(function () { form.submit(); }, 700);
+      setTimeout(function () {
+        // Lab 18: Subscribe adds to the cart and opens the mini cart. Without the cart script, go to checkout.
+        if (window.MadcapCart) {
+          window.MadcapCart.addSubscription({
+            sub: subKey,
+            ships: form.querySelector('input[name="ships"]').value,
+            size: form.querySelector('input[name="size"]').value,
+            from: form.querySelector('input[name="from"]').value
+          });
+          subscribeBtn.removeAttribute("aria-busy");
+          subscribeBtn.innerHTML = idleLabel;
+        } else {
+          form.submit();
+        }
+      }, 700);
     });
     // Coming back with the browser's Back button: reset the button
     window.addEventListener("pageshow", function () {

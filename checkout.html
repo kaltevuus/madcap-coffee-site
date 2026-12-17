@@ -7,7 +7,8 @@
   <link rel="stylesheet" href="vendor/fontawesome/css/fontawesome.min.css">
   <link rel="stylesheet" href="vendor/fontawesome/css/solid.min.css">
   <link rel="stylesheet" href="css/styles.css?v=2">
-  <link rel="stylesheet" href="css/pages.css?v=1">
+  <link rel="stylesheet" href="css/pages.css?v=2">
+  <link rel="stylesheet" href="css/cart.css?v=1">
 </head>
 <body>
   <p class="student-notice" role="note">Student project for a graphic design class at Kendall College of Art and Design. Not affiliated with or endorsed by Madcap Coffee. This is not a real store, and nothing can be ordered here.</p>
@@ -22,12 +23,12 @@
     </nav>
     <div class="header-icons">
       <a class="header-icon" href="account.html" aria-label="Account"><i class="fa-solid fa-user" aria-hidden="true"></i></a>
-      <a class="header-icon" href="coming-soon.html?page=Cart" aria-label="Cart"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></a>
+      <a class="header-icon" href="cart.html" aria-label="Cart"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></a>
     </div>
   </header>
 
   <main class="page" data-page="checkout">
-    <nav class="caption text-tertiary" aria-label="Breadcrumb"><a href="subscriptions.html">Subscriptions</a>&nbsp;&nbsp;/&nbsp;&nbsp;<a href="product.html" data-back-link data-sub-name>Blends Subscription</a>&nbsp;&nbsp;/&nbsp;&nbsp;<span>Checkout</span></nav>
+    <nav class="caption text-tertiary" aria-label="Breadcrumb"><a href="cart.html">Cart</a>&nbsp;&nbsp;/&nbsp;&nbsp;<span>Checkout</span></nav>
     <div class="page-head">
       <p class="label-eyebrow text-secondary">Checkout</p>
       <h1 class="display-page-title">Review and subscribe</h1>
@@ -36,10 +37,10 @@
     <div class="layout">
       <div class="main-col">
         <!-- What's being bought -->
-        <section class="block" aria-labelledby="order-title">
+        <section class="block" aria-labelledby="order-title" data-co-sub>
           <div class="block-head">
             <h2 class="heading-subsection" id="order-title">Your subscription</h2>
-            <a class="text-link label-button" href="product.html" data-back-link><span class="text-link-label">Change</span></a>
+            <a class="text-link label-button" href="cart.html"><span class="text-link-label">Edit cart</span></a>
           </div>
           <div class="summary">
             <dl class="summary-list">
@@ -65,6 +66,18 @@
               </div>
             </dl>
             <p class="summary-note body-small text-secondary" data-out="who">We pick each bag from the Blends lineup. Your reminder email names the next one before it ships.</p>
+          </div>
+        </section>
+
+        <!-- Single bags (from the cart) -->
+        <section class="block" aria-labelledby="bags-title" data-co-bags hidden>
+          <div class="block-head">
+            <h2 class="heading-subsection" id="bags-title">Single bags</h2>
+            <a class="text-link label-button" href="cart.html" data-co-bags-edit><span class="text-link-label">Edit cart</span></a>
+          </div>
+          <div class="summary">
+            <dl class="summary-list" data-co-bag-rows></dl>
+            <p class="summary-note body-small text-secondary">One-time bags. They ship this week and don't repeat.</p>
           </div>
         </section>
 
@@ -105,25 +118,12 @@
         <section class="block">
           <h2 class="heading-subsection" id="total-title">Order total</h2>
           <div class="summary">
-            <dl class="summary-list">
-              <div class="summary-row">
-                <dt class="body-small text-tertiary" data-out="bag-line">First bag · 8 oz</dt>
-                <dd class="body-default text-primary" data-out="price">$19.00</dd>
-              </div>
-              <div class="summary-row">
-                <dt class="body-small text-tertiary">Shipping</dt>
-                <dd class="body-default text-primary">Free</dd>
-              </div>
-              <div class="summary-row total-row">
-                <dt class="heading-subsection">Due today</dt>
-                <dd class="heading-subsection" data-out="total">$19.00</dd>
-              </div>
-            </dl>
+            <dl class="summary-list" data-out="rows"></dl>
             <p class="summary-note body-small text-secondary" data-out="then">Then $19.00 every 3 weeks, charged when each bag ships. Skipped bags are never charged.</p>
           </div>
         </section>
 
-        <div class="note">
+        <div class="note" data-co-note>
           <p class="body-default text-brand">Skip, pause or cancel anytime</p>
           <p class="body-small text-secondary">We email you 3 days before each bag ships. Skip it right from that email, or from Account › Subscription.</p>
         </div>
@@ -136,6 +136,7 @@
     </div>
   </main>
 
-  <script src="js/pages.js?v=1"></script>
+  <script src="js/cart.js?v=1"></script>
+  <script src="js/pages.js?v=2"></script>
 </body>
 </html>

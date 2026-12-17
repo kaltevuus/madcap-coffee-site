@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Madcap Coffee · Your cart</title>
+  <link rel="stylesheet" href="vendor/fontawesome/css/fontawesome.min.css">
+  <link rel="stylesheet" href="vendor/fontawesome/css/solid.min.css">
+  <link rel="stylesheet" href="css/styles.css?v=2">
+  <link rel="stylesheet" href="css/pages.css?v=2">
+  <link rel="stylesheet" href="css/cart.css?v=1">
+</head>
+<body>
+  <p class="student-notice" role="note">Student project for a graphic design class at Kendall College of Art and Design. Not affiliated with or endorsed by Madcap Coffee. This is not a real store, and nothing can be ordered here.</p>
+  <header class="site-header">
+    <a class="logo" href="index.html"><img src="images/madcap-logo.png" alt="Madcap Coffee home" width="156" height="20"></a>
+    <nav class="nav label-nav" aria-label="Main">
+      <a href="index.html#shop-coffee">Shop</a>
+      <a href="subscriptions.html">Subscriptions</a>
+      <a href="coming-soon.html?page=Wholesale">Wholesale</a>
+      <a href="coming-soon.html?page=Caf%C3%A9s">Cafés</a>
+      <a href="coming-soon.html?page=Journal">Journal</a>
+    </nav>
+    <div class="header-icons">
+      <a class="header-icon" href="account.html" aria-label="Account"><i class="fa-solid fa-user" aria-hidden="true"></i></a>
+      <a class="header-icon" href="cart.html" aria-label="Cart" aria-current="page"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></a>
+    </div>
+  </header>
+
+  <main class="page" data-page="cart">
+    <!-- Empty cart -->
+    <section class="cart-empty" data-cart-empty hidden>
+      <p class="label-eyebrow text-secondary">Cart</p>
+      <h1 class="display-page-title">Your cart is empty</h1>
+      <p class="body-default text-secondary">Start with a subscription, or grab a single bag to try first.</p>
+      <div class="button-row">
+        <a class="button button--primary label-button" href="subscriptions.html">Explore subscriptions</a>
+        <a class="button button--secondary label-button" href="index.html#shop-coffee">Shop coffee</a>
+      </div>
+    </section>
+
+    <!-- Cart with things in it -->
+    <div class="page-head" data-cart-full>
+      <p class="label-eyebrow text-secondary">Cart</p>
+      <h1 class="display-page-title">Your cart</h1>
+      <p class="body-small text-secondary" data-cart-count></p>
+    </div>
+
+    <div class="layout" data-cart-full>
+      <div class="main-col">
+        <ul class="cart-items" data-cart-items aria-label="Items in your cart"></ul>
+        <a class="text-link label-button" href="index.html#shop-coffee"><span class="text-link-label">Keep shopping</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+
+      <aside class="rail" aria-labelledby="sum-title">
+        <section class="block">
+          <h2 class="heading-subsection" id="sum-title">Order summary</h2>
+          <div class="summary">
+            <dl class="summary-list" data-cart-rows></dl>
+            <p class="summary-note body-small text-secondary" data-cart-then hidden></p>
+          </div>
+        </section>
+
+        <div class="note" data-cart-note hidden>
+          <p class="body-default text-brand">Skip, pause or cancel anytime</p>
+          <p class="body-small text-secondary">We email you 3 days before each bag ships. Skip it right from that email, or from Account › Subscription.</p>
+        </div>
+
+        <div class="stack">
+          <a class="button button--primary button--block label-button" href="checkout.html">Checkout</a>
+          <p class="caption text-tertiary">Class demo: nothing is charged and nothing is sent.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="js/cart.js?v=1"></script>
+</body>
+</html>

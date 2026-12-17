@@ -7,10 +7,11 @@ The project explores how to make coffee subscriptions easier to choose and buy, 
 ## What's here
 
 - `index.html`, `subscriptions.html`, `product.html`, `confirmation.html` and `coming-soon.html`: the pages, linked with relative paths
-- `checkout.html`, `account.html` and `status.html` (Lab 18): checkout, account and order status for a made-up customer. They don't collect anything: no fields, no real card, nothing is sent
+- `cart.html`, `checkout.html`, `account.html` and `status.html` (Lab 18): cart, checkout, account and order status for a made-up customer. They don't collect anything: no fields, no real card, nothing is sent
 - `css/styles.css`: design tokens and styles
 - `js/main.js`: the drawer, option chips and confirmation details
-- `css/pages.css` and `js/pages.js` (Lab 18): styles and demo behavior for the three new pages. Skips, pauses and cancels are kept only in that browser tab
+- `css/pages.css` and `js/pages.js` (Lab 18): styles and demo behavior for checkout, account and status.
+- `css/cart.css` and `js/cart.js` (Lab 18): the cart badge, mini cart and cart page, loaded on every page. The cart is kept only in that browser tab. Skips, pauses and cancels are kept only in that browser tab
 - `images/`: product photos, the subscription box photo and the logo, resized for the web
 - `fonts/` and `vendor/fontawesome/`: Barlow and Font Awesome Free, bundled locally (licenses included)
 

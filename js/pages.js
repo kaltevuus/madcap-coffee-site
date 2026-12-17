@@ -234,48 +234,82 @@
     }
   }
 
-  /* ---------- Checkout ---------- */
+  /* ---------- Checkout: everything in the cart ---------- */
   function renderCheckout() {
-    var subKey = SUBS[params.get("sub")] ? params.get("sub") : state.sub;
-    var sub = SUBS[subKey];
-    var ships = WEEKS[params.get("ships")] ? params.get("ships") : "Every 3 weeks";
-    var size = PRICES[subKey][params.get("size")] ? params.get("size") : "8 oz";
-    var from = params.get("from");
-    var first = (from && COFFEES[from] === subKey) ? from : sub.first;
-    var cost = money(PRICES[subKey][size]);
-    var firstBag = addDays(today, 3);
-    while (firstBag.getDay() !== 1) firstBag = addDays(firstBag, 1);
+    var C = window.MadcapCart;
+    var c = C ? C.get() : { sub: null, bags: [] };
+    // A direct link with a subscription in it still works without the cart
+    if (!c.sub && !c.bags.length && SUBS[params.get("sub")]) {
+      c.sub = { sub: params.get("sub"), ships: WEEKS[params.get("ships")] ? params.get("ships") : "Every 3 weeks", size: PRICES[params.get("sub")][params.get("size")] ? params.get("size") : "8 oz", from: params.get("from") || "" };
+    }
+    if (!c.sub && !c.bags.length) { window.location.replace("cart.html"); return; }
 
-    setText("[data-sub-name]", sub.name);
-    setText('[data-out="sub"]', sub.name + " · " + size);
-    setText('[data-out="ships"]', ships);
-    setText('[data-out="first"]', first + " · " + (first !== sub.first && BAG_NOTES[first] ? BAG_NOTES[first] : sub.taste));
-    setText('[data-out="first-bag"]', long(firstBag));
-    setText('[data-out="who"]', "We pick each bag from the " + sub.lineup + " lineup. Your reminder email names the next one before it ships.");
-    setText('[data-out="bag-line"]', "First bag · " + size);
-    setText('[data-out="price"]', cost);
-    setText('[data-out="total"]', cost);
-    setText('[data-out="then"]', "Then " + cost + " " + ships.toLowerCase() + ", charged when each bag ships. Skipped bags are never charged.");
+    var rows = "", due = 0;
+    function row(l, v) { return '<div class="summary-row"><dt class="body-small text-tertiary">' + l + '</dt><dd class="body-default text-primary">' + v + "</dd></div>"; }
 
-    var choice = new URLSearchParams({ sub: subKey, ships: ships, size: size });
-    if (from && COFFEES[from] === subKey) choice.set("from", from);
-    var back = new URLSearchParams({ sub: subKey });
-    if (from) back.set("from", from);
-    $$("[data-back-link]").forEach(function (a) { a.href = "product.html?" + back.toString(); });
+    show("[data-co-sub]", !!c.sub);
+    show("[data-co-note]", !!c.sub);
+    show('[data-out="then"]', !!c.sub);
+    if (c.sub) {
+      var subKey = c.sub.sub, sub = SUBS[subKey], size = c.sub.size, ships = c.sub.ships;
+      var from = c.sub.from;
+      var first = (from && COFFEES[from] === subKey) ? from : sub.first;
+      var cost = PRICES[subKey][size];
+      var firstBag = addDays(today, 3);
+      while (firstBag.getDay() !== 1) firstBag = addDays(firstBag, 1);
+      setText('[data-out="sub"]', sub.name + " · " + size);
+      setText('[data-out="ships"]', ships);
+      setText('[data-out="first"]', first + " · " + (first !== sub.first && BAG_NOTES[first] ? BAG_NOTES[first] : sub.taste));
+      setText('[data-out="first-bag"]', long(firstBag));
+      setText('[data-out="who"]', "We pick each bag from the " + sub.lineup + " lineup. Your reminder email names the next one before it ships.");
+      setText('[data-out="then"]', "Then " + money(cost) + " " + ships.toLowerCase() + ", charged when each bag ships. Skipped bags are never charged.");
+      rows += row("Subscription, first bag · " + size, money(cost));
+      due += cost;
+    }
+
+    show("[data-co-bags]", c.bags.length > 0);
+    if (c.bags.length) {
+      var bagRows = "", bagSum = 0, bagN = 0;
+      c.bags.forEach(function (b) {
+        var line = b.qty * C.BAGS[b.coffee].price;
+        bagSum += line; bagN += b.qty;
+        bagRows += row(b.coffee + " · 8 oz × " + b.qty, money(line));
+      });
+      var bagList = $("[data-co-bag-rows]");
+      if (bagList) bagList.innerHTML = bagRows;
+      rows += row("Single bags (" + bagN + ")", money(bagSum));
+      due += bagSum;
+    }
+    rows += row("Shipping", "Free");
+    rows += '<div class="summary-row total-row"><dt class="heading-subsection">Due today</dt><dd class="heading-subsection">' + money(due) + "</dd></div>";
+    var rowsEl = $('[data-out="rows"]');
+    if (rowsEl) rowsEl.innerHTML = rows;
+
+    var q = new URLSearchParams();
+    if (c.sub) {
+      q.set("sub", c.sub.sub); q.set("ships", c.sub.ships); q.set("size", c.sub.size);
+      if (c.sub.from && COFFEES[c.sub.from] === c.sub.sub) q.set("from", c.sub.from);
+    }
+    if (c.bags.length) q.set("bags", c.bags.map(function (b) { return b.coffee + ":" + b.qty; }).join(","));
 
     var pay = $("[data-pay]");
-    var idle = "Pay " + cost + " and subscribe";
+    var idle = "Pay " + money(due) + (c.sub ? " and subscribe" : "");
     pay.textContent = idle;
-    pay.href = "confirmation.html?" + choice.toString();
+    pay.href = "confirmation.html?" + q.toString();
     // Loading state (DESIGN.md › Button) so it can't be pressed twice
     pay.addEventListener("click", function (e) {
       e.preventDefault();
       if (pay.getAttribute("aria-busy") === "true") return;
       pay.setAttribute("aria-busy", "true");
       pay.innerHTML = '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i><span>Paying</span>';
-      state = { status: "active", prev: null, sub: subKey, ships: ships, size: size, brew: state.brew, pauseWeeks: state.pauseWeeks };
-      save();
-      setTimeout(function () { window.location.href = pay.href; }, 700);
+      if (c.sub) {
+        state = { status: "active", prev: null, sub: c.sub.sub, ships: c.sub.ships, size: c.sub.size, brew: state.brew, pauseWeeks: state.pauseWeeks };
+        save();
+      }
+      setTimeout(function () {
+        if (C) C.clear();
+        window.location.href = pay.href;
+      }, 700);
     });
     window.addEventListener("pageshow", function () { pay.removeAttribute("aria-busy"); pay.textContent = idle; });
   }

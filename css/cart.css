@@ -1,0 +1,109 @@
+/* Lab 18: cart. Loads on every page, after styles.css. Tokens from DESIGN.md. */
+
+[hidden] { display: none !important; }
+
+/* ---------- Header icon and count badge ---------- */
+.cart-link { position: relative; }
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 var(--gap-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--rounded-round); /* DESIGN.md: only round things, like the cart count badge */
+  background: var(--accent-primary);   /* orchid marks things; the number stays black */
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* ---------- Mini cart ---------- */
+.minicart {
+  position: fixed;
+  z-index: 9;
+  width: 380px;
+  max-width: calc(100vw - 2 * var(--spacing-15));
+  max-height: calc(100vh - 2 * var(--spacing-15));
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--inset-md);
+  padding: var(--inset-lg);
+  background: var(--background-primary);
+  border: var(--border-width-default) solid var(--border-strong); /* floats over the page, so it needs a real edge */
+  text-align: left;
+}
+.minicart-top { display: flex; justify-content: space-between; align-items: center; gap: var(--inset-md); }
+.minicart-items { list-style: none; display: flex; flex-direction: column; }
+.minicart-item {
+  display: flex;
+  gap: var(--inset-sm);
+  align-items: center;
+  padding: var(--inset-sm) 0;
+  border-bottom: var(--border-width-default) solid var(--border-default);
+}
+.minicart-item:first-child { border-top: var(--border-width-default) solid var(--border-default); }
+.minicart-thumb { flex: none; width: 56px; height: 56px; object-fit: cover; background: var(--background-secondary); }
+.minicart-text { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.minicart-total { display: flex; justify-content: space-between; align-items: baseline; }
+.minicart .status-msg,
+.cart-status {
+  display: flex;
+  gap: var(--gap-sm);
+  align-items: flex-start;
+  padding: var(--inset-sm) var(--inset-md);
+  border: var(--border-width-default) solid var(--border-strong);
+}
+.minicart .status-msg .fa-solid { line-height: 20px; }
+
+@media (max-width: 640px) {
+  .minicart { left: var(--spacing-15); right: var(--spacing-15); width: auto; }
+}
+
+/* ---------- Home: Add to cart on coffee cards ---------- */
+.card .card-add { margin-top: var(--gap-xs); }
+
+/* ---------- Cart page ---------- */
+.cart-items { list-style: none; display: flex; flex-direction: column; }
+.cart-item {
+  display: flex;
+  gap: var(--inset-lg);
+  align-items: flex-start;
+  padding: var(--inset-lg) 0;
+  border-bottom: var(--border-width-default) solid var(--border-default);
+}
+.cart-item:first-child { border-top: var(--border-width-default) solid var(--border-default); }
+.cart-thumb { flex: none; width: 96px; height: 96px; object-fit: cover; background: var(--background-secondary); }
+.cart-text { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: var(--gap-xs); align-items: flex-start; }
+.cart-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--inset-lg); margin-top: var(--gap-sm); }
+.cart-price { flex: none; display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+
+/* Quantity: two square buttons around the number */
+.qty { display: inline-flex; align-items: center; border: var(--border-width-default) solid var(--border-strong); }
+.qty-btn {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--icon-primary);
+  font-size: 14px;
+}
+.qty-btn:hover { background: var(--background-secondary); }
+.qty-btn:disabled { color: var(--icon-disabled); background: var(--background-disabled); cursor: not-allowed; }
+.qty-num { min-width: 32px; text-align: center; }
+
+.cart-empty { display: flex; flex-direction: column; gap: var(--inset-md); align-items: flex-start; }
+
+@media (max-width: 640px) {
+  .cart-item { gap: var(--inset-md); flex-wrap: wrap; }
+  .cart-thumb { width: 72px; height: 72px; }
+  .cart-text { flex-basis: calc(100% - 72px - var(--inset-md)); }
+  .cart-price { flex-direction: row; gap: var(--gap-sm); align-items: baseline; width: 100%; justify-content: flex-end; }
+}
+
+/* Same as pages.css, for pages that don't load it */
+.stack { display: flex; flex-direction: column; gap: var(--gap-sm); width: 100%; }
