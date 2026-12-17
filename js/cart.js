@@ -174,12 +174,14 @@
       if (first) first.focus({ preventScroll: true });
     }
   }
+  var refocusing = false;
   function closeMini(returnFocus) {
     if (!mini || mini.hidden) return;
     mini.hidden = true;
     mode = null;
     cartLink.setAttribute("aria-expanded", "false");
-    if (returnFocus) cartLink.focus();
+    // Sending focus back to the icon shouldn't open the preview again
+    if (returnFocus) { refocusing = true; cartLink.focus(); refocusing = false; }
   }
   function closeSoon() { clearTimeout(closeTimer); closeTimer = setTimeout(function () { if (mode === "hover") closeMini(false); }, 250); }
 
@@ -194,7 +196,7 @@
     }
     // Keyboard: tabbing onto the icon shows the preview; Tab moves into it
     cartLink.addEventListener("focus", function () {
-      if (cartLink.matches(":focus-visible")) openMini("hover");
+      if (!refocusing && cartLink.matches(":focus-visible")) openMini("hover");
     });
     document.addEventListener("focusin", function (e) {
       if (!mini.hidden && e.target !== cartLink && !mini.contains(e.target)) closeMini(false);

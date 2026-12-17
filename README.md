@@ -4,6 +4,10 @@
 
 The project explores how to make coffee subscriptions easier to choose and buy, based on user interviews, a persona, a journey map, and a token-based design system (see `DESIGN.md`).
 
+## Branch: motion
+
+Adds calm, quick animations (drawers, mini cart, scroll reveals, hover and press feedback, page fades) in `css/motion.css` and `js/motion.js`. See "Motion" at the end of `DESIGN.md`. Turned off for anyone whose device asks for reduced motion.
+
 ## What's here
 
 - `index.html`, `subscriptions.html`, `product.html`, `confirmation.html` and `coming-soon.html`: the pages, linked with relative paths

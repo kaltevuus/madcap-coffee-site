@@ -712,3 +712,32 @@ Added three pages people need after they sign up, built phone first from this sy
    - A favicon and a description on every page.
 
    Checked at 320, 375 and 390 wide: no sideways scrolling, no text under 12px, and 0 violations in an automated WCAG 2.2 AA scan.
+
+---
+
+## Motion (branch `motion`, Dec 2026)
+
+Motion makes the prototype behave like a real site. It follows the feeling in this doc: **calm, quick, never showy**. Everything lives in `css/motion.css` and `js/motion.js`, loaded last on every page, and nothing in it changes what a page does.
+
+| Token | Value | Use |
+|---|---|---|
+| `motion-fast` | 120ms | Presses, mini cart closing |
+| `motion-base` | 200ms | Hovers, fades, mini cart opening, status messages |
+| `motion-slow` | 280ms | Drawers, scroll reveals |
+| `ease-out` | cubic-bezier(0.2, 0.7, 0.2, 1) | Anything arriving |
+| `ease-in` | cubic-bezier(0.4, 0, 1, 1) | Anything leaving (160ms or less) |
+
+| Where | What moves |
+|---|---|
+| Between pages | 200ms crossfade (View Transitions, in browsers that support them). The notice bar and header stay still |
+| Drawers (skip, pause, cancel) | Scrim fades in. Drawer slides 32px in from the right (rises 24px on phones) and slides back out before it hides |
+| Mini cart | Drops 6px from the cart icon and fades out when closed |
+| Scroll | Sections and cards fade up 12px as they come into view, siblings 50 to 80ms apart (never more than 320ms) |
+| Coffee cards | Photo zooms gently inside its well, the name gets the orchid underline (the hover this doc already asked for) |
+| Quiet links | Arrow moves 4px right on hover (also already in this doc) |
+| Buttons and chips | Press down to 97%. A chip that was just picked settles from 94% |
+| Feedback | Cart badge bumps when the count changes. Skip, pause and cart messages rise in. Price, cups-a-week and "Saved" lines refresh softly when they change. The current step on Order status pulses twice |
+
+**Reduced motion:** if someone's device asks for less motion, all of it is off, including page fades.
+
+**Also fixed on this branch:** pressing Esc to close the mini cart used to reopen it straight away, because sending focus back to the cart icon opened the preview again.

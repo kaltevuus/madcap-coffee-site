@@ -1,0 +1,116 @@
+/* Motion layer (branch: motion)
+   Calm and quick: short moves that support "calm, plain, sure of itself".
+   Loaded last on every page. Everything here switches off for people who ask
+   their device for reduced motion (see the bottom of this file). */
+
+:root {
+  --motion-fast: 120ms;   /* presses, small feedback */
+  --motion-base: 200ms;   /* hovers, fades, mini cart */
+  --motion-slow: 280ms;   /* drawers, scroll reveals */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* ---------- Page to page: a short crossfade (browsers that support it) ---------- */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: mc-fade-out 140ms var(--ease-in) both; }
+::view-transition-new(root) { animation: mc-fade-in 200ms var(--ease-out) both; }
+/* The notice bar and header stay put while the page under them changes */
+.student-notice { view-transition-name: mc-notice; }
+.site-header { view-transition-name: mc-header; }
+::view-transition-group(mc-notice), ::view-transition-group(mc-header) { animation-duration: 0s; }
+
+/* ---------- Drawers and the scrim ---------- */
+.overlay:not([hidden]) { animation: mc-fade-in var(--motion-base) var(--ease-out) both; }
+.drawer:not([hidden]) { animation: mc-drawer-in var(--motion-slow) var(--ease-out) both; }
+.overlay.is-leaving { animation: mc-fade-out 160ms var(--ease-in) both; pointer-events: none; }
+.drawer.is-leaving { animation: mc-drawer-out 160ms var(--ease-in) both; pointer-events: none; z-index: 10; }
+
+/* ---------- Mini cart: drops in from the cart icon ---------- */
+.minicart:not([hidden]) { transform-origin: top right; animation: mc-drop-in var(--motion-base) var(--ease-out) both; }
+.minicart.is-leaving { animation: mc-fade-out var(--motion-fast) var(--ease-in) both; pointer-events: none; }
+
+/* ---------- Scroll reveals (only for elements motion.js marks) ---------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--motion-slow) var(--ease-out), transform var(--motion-slow) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal].is-in { opacity: 1; transform: none; }
+
+/* ---------- Hover and press ---------- */
+/* Buttons and chips give a little when pressed */
+.button, .option-chip, .qty-btn, .drawer-close, .header-icon {
+  transition: background-color var(--motion-fast) ease, transform var(--motion-fast) var(--ease-out), box-shadow var(--motion-fast) ease;
+}
+.button:active:not(:disabled):not([aria-busy="true"]),
+.option-chip:active:not(:disabled),
+.qty-btn:active:not(:disabled) { transform: scale(0.97); }
+.header-icon:hover { transform: translateY(-1px); }
+
+/* A chip that was just picked settles into place */
+.option-chip.is-picked { animation: mc-pick 220ms var(--ease-out); }
+
+/* Text links: the arrow moves 4px right (DESIGN.md › Quiet link) */
+.text-link .fa-solid { transition: transform var(--motion-base) var(--ease-out); }
+.text-link:hover .fa-solid { transform: translateX(4px); }
+
+/* Product cards: the image scales to 1.02 inside its well, the name underlines (DESIGN.md › Product card) */
+.card-well { display: block; width: 100%; overflow: hidden; background: var(--background-secondary); }
+.card-well .card-image { transition: transform 400ms var(--ease-out); }
+.card:hover .card-well .card-image { transform: scale(1.04); }
+.card .label-product {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: var(--border-width-emphasis);
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--motion-base) ease;
+}
+.card:hover .label-product { text-decoration-color: var(--accent-primary); }
+
+/* Subscription option images get the same gentle zoom */
+.option-well { display: block; flex: none; overflow: hidden; }
+.option-well .option-image { display: block; transition: transform 400ms var(--ease-out); }
+.option:hover .option-well .option-image { transform: scale(1.04); }
+
+/* ---------- Feedback moments ---------- */
+/* Cart badge bumps when the count changes */
+.cart-badge.is-bumped { animation: mc-bump 360ms var(--ease-out); }
+/* Messages after skip, pause, add to cart, etc. slide in */
+.status-msg:not([hidden]) { animation: mc-rise-in var(--motion-base) var(--ease-out) both; }
+/* "You came from…" note, cart reminder notes */
+.info-note:not([hidden]), .note:not([hidden]) { animation: mc-fade-in var(--motion-slow) var(--ease-out) both; }
+/* Price, cups-a-week line and "Saved" lines refresh softly when they change */
+.is-updated { animation: mc-refresh 260ms var(--ease-out); }
+/* Order status: the current step's number gently pulses once */
+.track-step[data-state="now"] .track-num { animation: mc-pulse 1.6s var(--ease-out) 400ms 2; }
+
+/* ---------- Keyframes ---------- */
+@keyframes mc-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mc-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes mc-drawer-in { from { opacity: 0; transform: translateX(32px); } to { opacity: 1; transform: none; } }
+@keyframes mc-drawer-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(24px); } }
+@keyframes mc-drop-in { from { opacity: 0; transform: translateY(-6px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes mc-rise-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes mc-bump { 0% { transform: scale(1); } 35% { transform: scale(1.35); } 100% { transform: scale(1); } }
+@keyframes mc-pick { 0% { transform: scale(0.94); } 100% { transform: scale(1); } }
+@keyframes mc-refresh { from { opacity: 0.35; transform: translateY(2px); } to { opacity: 1; transform: none; } }
+@keyframes mc-pulse { 0% { box-shadow: 0 0 0 0 rgb(17 17 17 / 0.28); } 100% { box-shadow: 0 0 0 10px rgb(17 17 17 / 0); } }
+
+/* Phones: the drawer fills the screen, so it rises instead of sliding sideways */
+@media (max-width: 640px) {
+  @keyframes mc-drawer-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  @keyframes mc-drawer-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(16px); } }
+  .minicart:not([hidden]) { transform-origin: top center; }
+}
+
+/* ---------- Reduced motion: everything above turns off ---------- */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}
