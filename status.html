@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Madcap Coffee · Your next bag</title>
+  <link rel="stylesheet" href="vendor/fontawesome/css/fontawesome.min.css">
+  <link rel="stylesheet" href="vendor/fontawesome/css/solid.min.css">
+  <link rel="stylesheet" href="css/styles.css?v=2">
+  <link rel="stylesheet" href="css/pages.css?v=1">
+</head>
+<body>
+  <p class="student-notice" role="note">Student project for a graphic design class at Kendall College of Art and Design. Not affiliated with or endorsed by Madcap Coffee. This is not a real store, and nothing can be ordered here.</p>
+  <header class="site-header">
+    <a class="logo" href="index.html"><img src="images/madcap-logo.png" alt="Madcap Coffee home" width="156" height="20"></a>
+    <nav class="nav label-nav" aria-label="Main">
+      <a href="index.html#shop-coffee">Shop</a>
+      <a href="subscriptions.html">Subscriptions</a>
+      <a href="coming-soon.html?page=Wholesale">Wholesale</a>
+      <a href="coming-soon.html?page=Caf%C3%A9s">Cafés</a>
+      <a href="coming-soon.html?page=Journal">Journal</a>
+    </nav>
+    <div class="header-icons">
+      <a class="header-icon" href="account.html" aria-label="Account"><i class="fa-solid fa-user" aria-hidden="true"></i></a>
+      <a class="header-icon" href="coming-soon.html?page=Cart" aria-label="Cart"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></a>
+    </div>
+  </header>
+
+  <main class="page" data-page="status">
+    <nav class="caption text-tertiary" aria-label="Breadcrumb"><a href="account.html">Account</a>&nbsp;&nbsp;/&nbsp;&nbsp;<span>Next bag</span></nav>
+    <div class="page-head">
+      <p class="label-eyebrow text-secondary">Order MC-20517</p>
+      <h1 class="display-page-title" data-status-title>You can still skip this bag</h1>
+    </div>
+
+    <div class="layout">
+      <aside class="rail" aria-labelledby="next-title">
+        <section class="panel">
+          <div class="panel-copy">
+            <p class="label-eyebrow text-brand" data-next="eyebrow">Skip window open</p>
+            <h2 class="heading-section text-brand" id="next-title" data-next="title">Skip until soon</h2>
+            <p class="body-small text-secondary" data-next="body">Skip it and you won't be charged for it.</p>
+          </div>
+          <div class="status-msg body-small" role="status" data-status-msg hidden>
+            <i class="fa-solid fa-check" aria-hidden="true"></i>
+            <p><span data-status-text></span> <button type="button" class="text-link label-button" data-action="undo"><span class="text-link-label">Undo</span></button></p>
+          </div>
+          <div class="stack">
+            <button type="button" class="button button--primary button--block label-button" data-action="skip">Skip this bag</button>
+            <button type="button" class="button button--primary button--block label-button" data-action="resume" hidden>Resume deliveries</button>
+            <a class="button button--secondary button--block label-button" href="account.html#subscription" data-hide-when="cancelled">Change size or schedule</a>
+            <a class="button button--secondary button--block label-button" href="subscriptions.html" data-show-when="cancelled" hidden>Start a new subscription</a>
+          </div>
+          <button type="button" class="text-link label-button" data-open="cancel-drawer" aria-haspopup="dialog" data-cancel-link><span class="text-link-label">Cancel subscription</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+        </section>
+      </aside>
+
+      <div class="main-col">
+        <section class="block" aria-labelledby="track-title">
+          <h2 class="heading-subsection" id="track-title">Where it is</h2>
+          <ol class="track">
+            <li class="track-step" data-step="reminder">
+              <div class="track-mark"><span class="track-num label-button" data-num>1</span><span class="track-line"></span></div>
+              <div class="track-text">
+                <p class="heading-subsection track-title">Reminder email sent</p>
+                <p class="body-small track-when" data-when></p>
+                <p class="body-small text-secondary">It named the coffee that's coming, so you can decide.</p>
+              </div>
+            </li>
+            <li class="track-step" data-step="window">
+              <div class="track-mark"><span class="track-num label-button" data-num>2</span><span class="track-line"></span></div>
+              <div class="track-text">
+                <p class="heading-subsection track-title">Skip window</p>
+                <p class="body-small track-when" data-when></p>
+                <p class="body-small text-secondary" data-step-note>Skip, pause or change your bag here or from the email.</p>
+              </div>
+            </li>
+            <li class="track-step" data-step="roast">
+              <div class="track-mark"><span class="track-num label-button" data-num>3</span><span class="track-line"></span></div>
+              <div class="track-text">
+                <p class="heading-subsection track-title">Roasted</p>
+                <p class="body-small track-when" data-when></p>
+                <p class="body-small text-secondary">Roasted the morning it ships.</p>
+              </div>
+            </li>
+            <li class="track-step" data-step="ship">
+              <div class="track-mark"><span class="track-num label-button" data-num>4</span><span class="track-line"></span></div>
+              <div class="track-text">
+                <p class="heading-subsection track-title">Ships</p>
+                <p class="body-small track-when" data-when></p>
+                <p class="body-small text-secondary">You're charged for the bag when it ships, not before.</p>
+              </div>
+            </li>
+            <li class="track-step" data-step="arrive">
+              <div class="track-mark"><span class="track-num label-button" data-num>5</span><span class="track-line"></span></div>
+              <div class="track-text">
+                <p class="heading-subsection track-title">Arrives</p>
+                <p class="body-small track-when" data-when></p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="block" aria-labelledby="details-title">
+          <h2 class="heading-subsection" id="details-title">Details</h2>
+          <div class="box">
+            <dl class="summary-list">
+              <div class="summary-row">
+                <dt class="body-small text-tertiary">Coffee</dt>
+                <dd class="body-default text-primary" data-coffee-line>Bolt · chocolate, caramel, nuts</dd>
+              </div>
+              <div class="summary-row">
+                <dt class="body-small text-tertiary">Subscription</dt>
+                <dd class="body-default text-primary" data-sub-line>Blends Subscription · 8 oz</dd>
+              </div>
+              <div class="summary-row">
+                <dt class="body-small text-tertiary">Ships</dt>
+                <dd class="body-default text-primary" data-ships-line>Every 3 weeks</dd>
+              </div>
+              <div class="summary-row">
+                <dt class="body-small text-tertiary">Price</dt>
+                <dd class="body-default text-primary"><span data-price>$19.00</span>, on the demo card ending 4242</dd>
+              </div>
+              <div class="summary-row">
+                <dt class="body-small text-tertiary">Ship to</dt>
+                <dd class="body-default text-primary">Robin Okafor<br>2207 Linden Row, Apt 3<br>Grand Rapids, MI 49506</dd>
+              </div>
+            </dl>
+            <p class="summary-note body-small text-secondary" data-who-note>We pick each bag from the Blends lineup. Your reminder email names the next one before it ships.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Cancel: one honest confirm step -->
+  <div class="overlay" data-close hidden></div>
+  <div class="drawer" id="cancel-drawer" role="dialog" aria-modal="true" aria-labelledby="cancel-title" hidden>
+    <div class="drawer-top">
+      <h2 class="heading-section" id="cancel-title">Cancel your subscription?</h2>
+      <button type="button" class="drawer-close" data-close aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <div class="drawer-body">
+      <p class="body-default text-secondary">Here's exactly what happens:</p>
+      <ul class="drawer-list body-default text-secondary">
+        <li>No more bags ship, starting with <span data-date="ship-long">this one</span>.</li>
+        <li>Nothing else is charged. There's no fee to cancel.</li>
+        <li>Your saved coffees and past bags stay in your account.</li>
+      </ul>
+      <p class="body-default text-secondary">Just need a break? Pausing stops deliveries too, and starts them again on its own.</p>
+    </div>
+    <div class="stack">
+      <button type="button" class="button button--primary label-button" data-action="cancel">Cancel subscription</button>
+      <a class="button button--secondary label-button" href="account.html?pause=1">Pause instead</a>
+      <button type="button" class="button button--secondary label-button" data-close>Keep my subscription</button>
+    </div>
+  </div>
+
+  <script src="js/pages.js?v=1"></script>
+</body>
+</html>

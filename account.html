@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Madcap Coffee · Your account</title>
+  <link rel="stylesheet" href="vendor/fontawesome/css/fontawesome.min.css">
+  <link rel="stylesheet" href="vendor/fontawesome/css/solid.min.css">
+  <link rel="stylesheet" href="css/styles.css?v=2">
+  <link rel="stylesheet" href="css/pages.css?v=1">
+</head>
+<body>
+  <p class="student-notice" role="note">Student project for a graphic design class at Kendall College of Art and Design. Not affiliated with or endorsed by Madcap Coffee. This is not a real store, and nothing can be ordered here.</p>
+  <header class="site-header">
+    <a class="logo" href="index.html"><img src="images/madcap-logo.png" alt="Madcap Coffee home" width="156" height="20"></a>
+    <nav class="nav label-nav" aria-label="Main">
+      <a href="index.html#shop-coffee">Shop</a>
+      <a href="subscriptions.html">Subscriptions</a>
+      <a href="coming-soon.html?page=Wholesale">Wholesale</a>
+      <a href="coming-soon.html?page=Caf%C3%A9s">Cafés</a>
+      <a href="coming-soon.html?page=Journal">Journal</a>
+    </nav>
+    <div class="header-icons">
+      <a class="header-icon" href="account.html" aria-label="Account" aria-current="page"><i class="fa-solid fa-user" aria-hidden="true"></i></a>
+      <a class="header-icon" href="coming-soon.html?page=Cart" aria-label="Cart"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></a>
+    </div>
+  </header>
+
+  <main class="page" data-page="account">
+    <div class="page-head">
+      <p class="label-eyebrow text-secondary">Your account</p>
+      <h1 class="display-page-title">Hi, Robin</h1>
+      <p class="body-small text-secondary">Signed in as robin.okafor@example.com</p>
+    </div>
+
+    <div class="layout">
+      <!-- Rail: first on phones, sticky on the right from 1025px -->
+      <aside class="rail" aria-labelledby="next-title">
+        <section class="panel">
+          <div class="panel-copy">
+            <p class="label-eyebrow text-brand" data-next="eyebrow">Next bag</p>
+            <h2 class="heading-section text-brand" id="next-title" data-next="title">Bolt ships soon</h2>
+            <p class="body-small text-secondary" data-next="body">Your reminder email went out. You can still skip this one.</p>
+          </div>
+          <div class="status-msg body-small" role="status" data-status-msg hidden>
+            <i class="fa-solid fa-check" aria-hidden="true"></i>
+            <p><span data-status-text></span> <button type="button" class="text-link label-button" data-action="undo"><span class="text-link-label">Undo</span></button></p>
+          </div>
+          <div class="stack">
+            <button type="button" class="button button--primary button--block label-button" data-action="skip">Skip this bag</button>
+            <button type="button" class="button button--primary button--block label-button" data-action="resume" hidden>Resume deliveries</button>
+            <button type="button" class="button button--secondary button--block label-button" data-open="pause-drawer" aria-haspopup="dialog" data-pause-btn>Pause deliveries</button>
+            <a class="button button--secondary button--block label-button" href="subscriptions.html" data-show-when="cancelled" hidden>Start a new subscription</a>
+          </div>
+          <a class="text-link label-button" href="status.html" data-track-link><span class="text-link-label">Track this bag</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </section>
+      </aside>
+
+      <div class="main-col">
+        <!-- Subscription -->
+        <section class="block" id="subscription" aria-labelledby="sub-title">
+          <div class="block-head">
+            <h2 class="heading-subsection" id="sub-title">Your subscription</h2>
+            <p class="body-small text-secondary" data-sub-state>Active</p>
+          </div>
+          <div class="box" data-sub-settings>
+            <dl class="summary-list">
+              <div class="summary-row">
+                <dt class="body-small text-tertiary">Subscription</dt>
+                <dd class="body-default text-primary" data-sub-title>Blends Subscription</dd>
+              </div>
+              <div class="summary-row">
+                <dt class="body-small text-tertiary">Who picks</dt>
+                <dd class="body-default text-primary" data-who>We do, from the Blends lineup</dd>
+              </div>
+              <div class="summary-row">
+                <dt class="body-small text-tertiary">Price per bag</dt>
+                <dd class="body-default text-primary" data-price>$19.00</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="field" role="group" aria-labelledby="ships-label">
+            <p class="heading-subsection" id="ships-label">How often should it ship?</p>
+            <div class="chips" data-chips="ships">
+              <button type="button" class="option-chip label-product" data-value="Every week" aria-pressed="false">Every week</button>
+              <button type="button" class="option-chip label-product" data-value="Every 2 weeks" aria-pressed="false">Every 2 weeks</button>
+              <button type="button" class="option-chip label-product" data-value="Every 3 weeks" aria-pressed="true">Every 3 weeks</button>
+              <button type="button" class="option-chip label-product" data-value="Every 4 weeks" aria-pressed="false">Every 4 weeks</button>
+            </div>
+          </div>
+
+          <div class="field" role="group" aria-labelledby="size-label">
+            <p class="heading-subsection" id="size-label">Bag size</p>
+            <div class="chips" data-chips="size">
+              <button type="button" class="option-chip label-product" data-value="8 oz" aria-pressed="true">8 oz</button>
+              <button type="button" class="option-chip label-product" data-value="2 lb" aria-pressed="false">2 lb</button>
+              <button type="button" class="option-chip label-product" data-value="5 lb" aria-pressed="false">5 lb</button>
+            </div>
+            <p class="body-small text-tertiary" data-saved aria-live="polite">Changes save right away and start with your next bag.</p>
+          </div>
+
+          <button type="button" class="text-link label-button" data-open="cancel-drawer" aria-haspopup="dialog" data-cancel-link><span class="text-link-label">Cancel subscription</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+        </section>
+
+        <hr class="divider">
+
+        <!-- Past orders -->
+        <section class="block" aria-labelledby="orders-title">
+          <h2 class="heading-subsection" id="orders-title">Past bags</h2>
+          <ul class="orders" data-orders>
+            <li class="order">
+              <div class="order-left"><p class="body-default text-primary">Day Dream · 8 oz</p><p class="body-small text-tertiary"><span data-date="past1">Earlier</span> · MC-20496</p></div>
+              <div class="order-right"><p class="body-default text-primary">$19.00</p><p class="body-small text-secondary">Delivered</p></div>
+            </li>
+            <li class="order">
+              <div class="order-left"><p class="body-default text-primary">Bolt · 8 oz</p><p class="body-small text-tertiary"><span data-date="past2">Earlier</span> · MC-20455</p></div>
+              <div class="order-right"><p class="body-default text-tertiary">Not charged</p><p class="body-small text-secondary">Skipped</p></div>
+            </li>
+            <li class="order">
+              <div class="order-left"><p class="body-default text-primary">Day Dream · 8 oz</p><p class="body-small text-tertiary"><span data-date="past3">Earlier</span> · MC-20412</p></div>
+              <div class="order-right"><p class="body-default text-primary">$19.00</p><p class="body-small text-secondary">Delivered</p></div>
+            </li>
+            <li class="order">
+              <div class="order-left"><p class="body-default text-primary">Bolt · 8 oz</p><p class="body-small text-tertiary"><span data-date="past4">Earlier</span> · MC-20367</p></div>
+              <div class="order-right"><p class="body-default text-primary">$19.00</p><p class="body-small text-secondary">Delivered</p></div>
+            </li>
+          </ul>
+        </section>
+
+        <hr class="divider">
+
+        <!-- Saved coffees and brew method -->
+        <section class="block" aria-labelledby="saved-title">
+          <h2 class="heading-subsection" id="saved-title">Saved coffees</h2>
+          <ul class="faves">
+            <li class="fave">
+              <img class="fave-image" src="images/bolt.jpg" alt="" width="400" height="400">
+              <p class="label-product text-primary">Bolt</p>
+              <p class="body-small text-secondary">Deep · chocolate · syrupy</p>
+            </li>
+            <li class="fave">
+              <img class="fave-image" src="images/day-dream.jpg" alt="" width="400" height="400">
+              <p class="label-product text-primary">Day Dream</p>
+              <p class="body-small text-secondary">Floral · stone fruit · citrus</p>
+            </li>
+            <li class="fave">
+              <img class="fave-image" src="images/karinga.jpg" alt="" width="400" height="400">
+              <p class="label-product text-primary">Karinga</p>
+              <p class="body-small text-secondary">Black cherry · nectarine · blood orange</p>
+            </li>
+          </ul>
+
+          <div class="field" role="group" aria-labelledby="brew-label">
+            <p class="heading-subsection" id="brew-label">How do you brew?</p>
+            <div class="chips" data-chips="brew">
+              <button type="button" class="option-chip label-product" data-value="Whole bean" aria-pressed="false">Whole bean</button>
+              <button type="button" class="option-chip label-product" data-value="Pour-over" aria-pressed="true">Pour-over</button>
+              <button type="button" class="option-chip label-product" data-value="Drip machine" aria-pressed="false">Drip machine</button>
+              <button type="button" class="option-chip label-product" data-value="French press" aria-pressed="false">French press</button>
+            </div>
+            <p class="body-small text-tertiary" data-brew-help aria-live="polite">We grind each bag for pour-over.</p>
+          </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- Details and sign out -->
+        <section class="block" aria-labelledby="details-title">
+          <h2 class="heading-subsection" id="details-title">Your details</h2>
+          <div class="box">
+            <dl class="summary-list">
+              <div class="summary-row">
+                <dt class="body-small text-tertiary">Name</dt>
+                <dd class="body-default text-primary">Robin Okafor</dd>
+              </div>
+              <div class="summary-row">
+                <dt class="body-small text-tertiary">Email</dt>
+                <dd class="body-default text-primary">robin.okafor@example.com</dd>
+              </div>
+              <div class="summary-row">
+                <dt class="body-small text-tertiary">Ship to</dt>
+                <dd class="body-default text-primary">2207 Linden Row, Apt 3<br>Grand Rapids, MI 49506</dd>
+              </div>
+              <div class="summary-row">
+                <dt class="body-small text-tertiary">Pay with</dt>
+                <dd class="body-default text-primary">Demo card ending 4242</dd>
+              </div>
+            </dl>
+            <p class="summary-note body-small text-secondary">This is a demo account. The name, address, card and orders are all made up.</p>
+          </div>
+          <div class="button-row">
+            <a class="button button--secondary label-button" href="index.html">Sign out</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Pause: choose how long -->
+  <div class="overlay" data-close hidden></div>
+  <div class="drawer" id="pause-drawer" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+    <div class="drawer-top">
+      <h2 class="heading-section" id="pause-title">Pause deliveries</h2>
+      <button type="button" class="drawer-close" data-close aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <div class="drawer-body">
+      <p class="body-default text-secondary">Nothing ships and nothing is charged while you're paused. We'll email you 3 days before deliveries start again.</p>
+      <div class="field" role="group" aria-labelledby="pause-label">
+        <p class="heading-subsection" id="pause-label">How long?</p>
+        <div class="chips" data-chips="pause">
+          <button type="button" class="option-chip label-product" data-value="2" aria-pressed="false">2 weeks</button>
+          <button type="button" class="option-chip label-product" data-value="4" aria-pressed="true">4 weeks</button>
+          <button type="button" class="option-chip label-product" data-value="8" aria-pressed="false">8 weeks</button>
+        </div>
+        <p class="body-small text-tertiary" data-pause-help aria-live="polite">Deliveries start again soon.</p>
+      </div>
+    </div>
+    <div class="stack">
+      <button type="button" class="button button--primary label-button" data-action="pause">Pause for 4 weeks</button>
+      <button type="button" class="button button--secondary label-button" data-close>Keep my deliveries</button>
+    </div>
+  </div>
+
+  <!-- Cancel: one honest confirm step -->
+  <div class="drawer" id="cancel-drawer" role="dialog" aria-modal="true" aria-labelledby="cancel-title" hidden>
+    <div class="drawer-top">
+      <h2 class="heading-section" id="cancel-title">Cancel your subscription?</h2>
+      <button type="button" class="drawer-close" data-close aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <div class="drawer-body">
+      <p class="body-default text-secondary">Here's exactly what happens:</p>
+      <ul class="drawer-list body-default text-secondary">
+        <li>No more bags ship, starting with <span data-date="ship-long">your next one</span>.</li>
+        <li>Nothing else is charged. There's no fee to cancel.</li>
+        <li>Your saved coffees and past bags stay in your account.</li>
+      </ul>
+      <p class="body-default text-secondary">Just need a break? Pausing stops deliveries too, and starts them again on its own.</p>
+    </div>
+    <div class="stack">
+      <button type="button" class="button button--primary label-button" data-action="cancel">Cancel subscription</button>
+      <button type="button" class="button button--secondary label-button" data-open="pause-drawer">Pause instead</button>
+      <button type="button" class="button button--secondary label-button" data-close>Keep my subscription</button>
+    </div>
+  </div>
+
+  <script src="js/pages.js?v=1"></script>
+</body>
+</html>

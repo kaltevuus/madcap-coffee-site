@@ -153,7 +153,10 @@
     var conf = SUB_COPY[subKey];
     var cameFrom = params.get("from");
     var first = (cameFrom && COFFEES[cameFrom] === subKey) ? cameFrom : conf.firstCoffee;
-    firstCoffeeOut.textContent = first + " · " + conf.taste.join(", ");
+    // Lab 18: a coffee someone came from shows the notes printed on its own bag
+    var BAG_NOTES = { "Bolt": "deep, chocolate, syrupy", "Day Dream": "floral, stone fruit, citrus", "Karinga": "black cherry, nectarine, blood orange" };
+    var notes = (first !== conf.firstCoffee && BAG_NOTES[first]) ? BAG_NOTES[first] : conf.taste.join(", ");
+    firstCoffeeOut.textContent = first + " · " + notes;
     var whoOut = document.querySelector("[data-who-picks]");
     if (whoOut) whoOut.textContent = "We pick each bag from the " + conf.lineup + " lineup. Your reminder email names the next one before it ships.";
   }

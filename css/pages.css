@@ -1,0 +1,141 @@
+/* Lab 18: Checkout, Account and Order status pages.
+   Loads after styles.css and only adds to it. Every value is a token from DESIGN.md.
+   Layout: one column on phones (Direction A). From 1025px the key panel moves
+   into a sticky rail on the right (borrowed from Direction B). */
+
+/* Buttons and links set their own display, so make sure hidden really hides them */
+[hidden] { display: none !important; }
+
+/* Screen-reader-only text */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- Page layout ---------- */
+.page-head h1, .panel h2, .drawer h2 { text-wrap: balance; }
+.page-head { display: flex; flex-direction: column; gap: var(--gap-sm); }
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--section-gap);
+  align-items: start;
+}
+.main-col, .rail { display: flex; flex-direction: column; gap: var(--section-gap); min-width: 0; }
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .layout, .page-head { width: 650px; max-width: 100%; }
+}
+@media (min-width: 1025px) {
+  .layout { grid-template-columns: minmax(0, 1fr) 420px; column-gap: calc(var(--grid-gutter) * 2); }
+  .main-col { grid-column: 1; grid-row: 1; }
+  .rail { grid-column: 2; grid-row: 1; position: sticky; top: var(--spacing-30); }
+}
+
+/* ---------- Sections ---------- */
+.block { display: flex; flex-direction: column; gap: var(--inset-md); }
+.block-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--inset-md); }
+.divider { border: 0; border-top: var(--border-width-default) solid var(--border-default); margin: 0; width: 100%; }
+
+/* Cream panel: the subscription moment (cream means subscription) */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--inset-md);
+  padding: var(--inset-lg);
+  background: var(--background-brand);
+}
+.panel-copy { display: flex; flex-direction: column; gap: var(--gap-xs); }
+.panel .button-row { flex-wrap: wrap; }
+.stack { display: flex; flex-direction: column; gap: var(--gap-sm); width: 100%; }
+
+/* Plain white box with a decorative edge (same as .summary) */
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--inset-sm);
+  padding: var(--inset-lg);
+  border: var(--border-width-default) solid var(--border-default);
+}
+.box-row { display: flex; gap: var(--inset-md); align-items: flex-start; }
+.box-icon { flex: none; width: 24px; font-size: 18px; line-height: 24px; color: var(--icon-primary); text-align: center; }
+.box-text { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: var(--gap-xs); }
+
+/* Labels in summary rows stay on one line */
+.layout .summary-row dt { white-space: nowrap; }
+
+/* Totals */
+.total-row { padding-top: var(--inset-sm); border-top: var(--border-width-default) solid var(--border-default); }
+.total-row dt, .total-row dd { color: var(--text-primary); }
+
+/* Status message after an action (skip, pause, cancel). No success color yet
+   (DESIGN.md › Known Gaps), so the check icon stays black and the words do the work. */
+.status-msg {
+  display: flex;
+  gap: var(--gap-sm);
+  align-items: flex-start;
+  padding: var(--inset-sm) var(--inset-md);
+  background: var(--background-primary);
+  border: var(--border-width-default) solid var(--border-strong);
+}
+.status-msg[hidden] { display: none; }
+.status-msg .fa-solid { line-height: 20px; color: var(--icon-primary); }
+
+/* ---------- Order steps (status page) ---------- */
+.track { display: flex; flex-direction: column; list-style: none; }
+.track-step { display: flex; gap: var(--inset-md); align-items: stretch; }
+.track-mark { flex: none; display: flex; flex-direction: column; align-items: center; width: 32px; }
+.track-num {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--background-primary);
+  border: var(--border-width-default) solid var(--border-default);
+  color: var(--text-tertiary);
+}
+.track-line { flex: 1 0 auto; width: var(--border-width-emphasis); min-height: var(--inset-lg); background: var(--border-default); }
+.track-step:last-child .track-line { display: none; }
+.track-text { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: var(--gap-xs); padding: 6px 0 var(--inset-lg); }
+.track-when { color: var(--text-tertiary); }
+
+.track-step[data-state="done"] .track-num { background: var(--background-inverse); border-color: var(--background-inverse); color: var(--text-inverse); }
+.track-step[data-state="done"] .track-line { background: var(--background-inverse); }
+.track-step[data-state="now"] .track-num { background: var(--background-brand); border: var(--border-width-emphasis) solid var(--border-strong); color: var(--text-brand); }
+.track-step[data-state="skipped"] .track-num { background: var(--background-disabled); border-color: var(--background-disabled); color: var(--text-disabled); }
+.track-step[data-state="skipped"] .track-title { text-decoration: line-through; color: var(--text-tertiary); }
+
+/* ---------- Account ---------- */
+.orders { list-style: none; display: flex; flex-direction: column; }
+.order {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--inset-md);
+  padding: var(--inset-md) 0;
+  border-bottom: var(--border-width-default) solid var(--border-default);
+}
+.order:first-child { border-top: var(--border-width-default) solid var(--border-default); }
+.order-left { display: flex; flex-direction: column; gap: var(--gap-xs); min-width: 0; }
+.order-right { display: flex; flex-direction: column; gap: var(--gap-xs); align-items: flex-end; text-align: right; flex: none; }
+
+.faves { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--inset-md); list-style: none; }
+.fave { display: flex; flex-direction: column; gap: var(--gap-xs); }
+.fave-image { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--background-secondary); }
+
+.saved-msg { display: inline-flex; gap: var(--gap-xs); align-items: center; }
+.saved-msg[hidden] { display: none; }
+
+/* Demo card on file */
+.demo-card { display: flex; gap: var(--inset-md); align-items: center; flex-wrap: wrap; }
+
+/* ---------- Drawer used as the confirm step (same look as the skip drawer) ---------- */
+.drawer .stack .button { width: 100%; }
+.drawer-body { display: flex; flex-direction: column; gap: var(--inset-md); }
+.drawer-list { display: flex; flex-direction: column; gap: var(--gap-sm); padding-left: var(--inset-lg); }
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+  .panel { padding: var(--inset-md); }
+  .panel .button-row .button { flex: 1 1 100%; }
+  .faves { gap: var(--gap-sm); }
+  .box { padding: var(--inset-md); }
+}

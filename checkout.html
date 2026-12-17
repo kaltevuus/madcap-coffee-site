@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Madcap Coffee · Checkout</title>
+  <link rel="stylesheet" href="vendor/fontawesome/css/fontawesome.min.css">
+  <link rel="stylesheet" href="vendor/fontawesome/css/solid.min.css">
+  <link rel="stylesheet" href="css/styles.css?v=2">
+  <link rel="stylesheet" href="css/pages.css?v=1">
+</head>
+<body>
+  <p class="student-notice" role="note">Student project for a graphic design class at Kendall College of Art and Design. Not affiliated with or endorsed by Madcap Coffee. This is not a real store, and nothing can be ordered here.</p>
+  <header class="site-header">
+    <a class="logo" href="index.html"><img src="images/madcap-logo.png" alt="Madcap Coffee home" width="156" height="20"></a>
+    <nav class="nav label-nav" aria-label="Main">
+      <a href="index.html#shop-coffee">Shop</a>
+      <a href="subscriptions.html" aria-current="page">Subscriptions</a>
+      <a href="coming-soon.html?page=Wholesale">Wholesale</a>
+      <a href="coming-soon.html?page=Caf%C3%A9s">Cafés</a>
+      <a href="coming-soon.html?page=Journal">Journal</a>
+    </nav>
+    <div class="header-icons">
+      <a class="header-icon" href="account.html" aria-label="Account"><i class="fa-solid fa-user" aria-hidden="true"></i></a>
+      <a class="header-icon" href="coming-soon.html?page=Cart" aria-label="Cart"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></a>
+    </div>
+  </header>
+
+  <main class="page" data-page="checkout">
+    <nav class="caption text-tertiary" aria-label="Breadcrumb"><a href="subscriptions.html">Subscriptions</a>&nbsp;&nbsp;/&nbsp;&nbsp;<a href="product.html" data-back-link data-sub-name>Blends Subscription</a>&nbsp;&nbsp;/&nbsp;&nbsp;<span>Checkout</span></nav>
+    <div class="page-head">
+      <p class="label-eyebrow text-secondary">Checkout</p>
+      <h1 class="display-page-title">Review and subscribe</h1>
+    </div>
+
+    <div class="layout">
+      <div class="main-col">
+        <!-- What's being bought -->
+        <section class="block" aria-labelledby="order-title">
+          <div class="block-head">
+            <h2 class="heading-subsection" id="order-title">Your subscription</h2>
+            <a class="text-link label-button" href="product.html" data-back-link><span class="text-link-label">Change</span></a>
+          </div>
+          <div class="summary">
+            <dl class="summary-list">
+              <div class="summary-row">
+                <dt class="body-small text-tertiary">Subscription</dt>
+                <dd class="body-default text-primary" data-out="sub">Blends Subscription · 8 oz</dd>
+              </div>
+              <div class="summary-row">
+                <dt class="body-small text-tertiary">Ships</dt>
+                <dd class="body-default text-primary" data-out="ships">Every 3 weeks</dd>
+              </div>
+              <div class="summary-row">
+                <dt class="body-small text-tertiary">First coffee</dt>
+                <dd class="body-default text-primary" data-out="first">Bolt · chocolate, caramel, nuts</dd>
+              </div>
+              <div class="summary-row">
+                <dt class="body-small text-tertiary">First bag ships</dt>
+                <dd class="body-default text-primary" data-out="first-bag">Monday</dd>
+              </div>
+              <div class="summary-row">
+                <dt class="body-small text-tertiary">Reminder email</dt>
+                <dd class="body-default text-primary">3 days before each bag</dd>
+              </div>
+            </dl>
+            <p class="summary-note body-small text-secondary" data-out="who">We pick each bag from the Blends lineup. Your reminder email names the next one before it ships.</p>
+          </div>
+        </section>
+
+        <!-- Ship to -->
+        <section class="block" aria-labelledby="ship-title">
+          <h2 class="heading-subsection" id="ship-title">Ship to</h2>
+          <div class="box">
+            <div class="box-row">
+              <i class="fa-solid fa-location-dot box-icon" aria-hidden="true"></i>
+              <div class="box-text">
+                <p class="body-default text-primary">Robin Okafor</p>
+                <p class="body-small text-secondary">2207 Linden Row, Apt 3<br>Grand Rapids, MI 49506</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pay with (demo card, nothing to type) -->
+        <section class="block" aria-labelledby="pay-title">
+          <h2 class="heading-subsection" id="pay-title">Pay with</h2>
+          <div class="box">
+            <div class="box-row">
+              <i class="fa-solid fa-credit-card box-icon" aria-hidden="true"></i>
+              <div class="box-text">
+                <div class="demo-card">
+                  <p class="body-default text-primary">Visa ending 4242</p>
+                  <span class="tag label-eyebrow">Demo card</span>
+                </div>
+                <p class="body-small text-secondary">Saved for this class demo. It isn't a real card, and nothing is charged.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Rail: after the review on phones, sticky on the right from 1025px -->
+      <aside class="rail" aria-labelledby="total-title">
+        <section class="block">
+          <h2 class="heading-subsection" id="total-title">Order total</h2>
+          <div class="summary">
+            <dl class="summary-list">
+              <div class="summary-row">
+                <dt class="body-small text-tertiary" data-out="bag-line">First bag · 8 oz</dt>
+                <dd class="body-default text-primary" data-out="price">$19.00</dd>
+              </div>
+              <div class="summary-row">
+                <dt class="body-small text-tertiary">Shipping</dt>
+                <dd class="body-default text-primary">Free</dd>
+              </div>
+              <div class="summary-row total-row">
+                <dt class="heading-subsection">Due today</dt>
+                <dd class="heading-subsection" data-out="total">$19.00</dd>
+              </div>
+            </dl>
+            <p class="summary-note body-small text-secondary" data-out="then">Then $19.00 every 3 weeks, charged when each bag ships. Skipped bags are never charged.</p>
+          </div>
+        </section>
+
+        <div class="note">
+          <p class="body-default text-brand">Skip, pause or cancel anytime</p>
+          <p class="body-small text-secondary">We email you 3 days before each bag ships. Skip it right from that email, or from Account › Subscription.</p>
+        </div>
+
+        <div class="stack">
+          <a class="button button--primary button--block label-button" href="confirmation.html" data-pay>Pay $19.00 and subscribe</a>
+          <p class="caption text-tertiary">Class demo: no payment is taken and nothing is sent.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="js/pages.js?v=1"></script>
+</body>
+</html>
