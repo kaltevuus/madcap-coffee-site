@@ -302,6 +302,49 @@ components:
     typography: "{typography.body-small}"
     rounded: "{rounded.card}"
     padding: "{spacing.inset-sm} {spacing.inset-md}"
+
+  # Next-bag panel (Lab 18)
+  next-bag-panel:
+    backgroundColor: "{colors.background-brand}"
+    textColor: "{colors.text-brand}"
+    rounded: "{rounded.card}"
+    padding: "{spacing.inset-lg}"
+    gap: "{spacing.inset-md}"
+
+  # Status message (Lab 18)
+  status-message:
+    backgroundColor: "{colors.background-primary}"
+    borderColor: "{colors.border-strong}"
+    borderWidth: "{border-width.default}"
+    textColor: "{colors.text-primary}"
+    iconColor: "{colors.icon-primary}"
+    typography: "{typography.body-small}"
+    rounded: "{rounded.card}"
+    padding: "{spacing.inset-sm} {spacing.inset-md}"
+    gap: "{spacing.gap-sm}"
+
+  # Order step (Lab 18)
+  order-step:
+    markerSize: 32px
+    markerBackgroundColor: "{colors.background-primary}"
+    markerBorderColor: "{colors.border-default}"
+    markerTextColor: "{colors.text-tertiary}"
+    markerTypography: "{typography.label-button}"
+    lineColor: "{colors.border-default}"
+    lineWidth: "{border-width.emphasis}"
+    gap: "{spacing.inset-md}"
+  order-step-done:
+    markerBackgroundColor: "{colors.background-inverse}"
+    markerTextColor: "{colors.text-inverse}"
+    lineColor: "{colors.background-inverse}"
+  order-step-current:
+    markerBackgroundColor: "{colors.background-brand}"
+    markerBorderColor: "{colors.border-strong}"
+    markerBorderWidth: "{border-width.emphasis}"
+    markerTextColor: "{colors.text-brand}"
+  order-step-skipped:
+    markerBackgroundColor: "{colors.background-disabled}"
+    markerTextColor: "{colors.text-disabled}"
 ---
 
 
@@ -411,6 +454,8 @@ Gaps are the space between things and insets are the space inside things:
 - **section-gap (30px)**: space between page sections.
 - **promo-inset (72px)**: padding inside big promo panels.
 
+**Account, Checkout and Status (Lab 18).** These pages are one column on phones, with the most important block first. From 1025px, the block you act on moves into a 420px rail on the right that stays in view as you scroll (sticky, 30px from the top), with a 60px gap to the main column. On Account and Status the rail is the next-bag panel. On Checkout it's the order total, the cream note and the Pay button. On phones, Checkout keeps the rail at the end, so you review everything before you see Pay.
+
 ## Elevation & Depth
 
 The design is flat with no shadows. Hierarchy comes from color blocks (white, the grey image well, cream and near-black), type size and weight, and 1px black borders.
@@ -496,6 +541,41 @@ This one chip replaces both the site's size swatches and the off-brand frequency
 - Each card has a plain description and a "Tastes like" line in body-small text-primary, three notes separated by " · ".
 - An info note under the cards says who picks the coffee and when you find out.
 
+### Next-bag panel (Lab 18)
+
+**Use it** at the top of Account and Status to say what's coming next and when, with the way out in the same box: "Bolt ships Fri, Dec 18. Skip it by Thursday at 11:59 pm and you won't be charged."
+**Don't use it** for anything that isn't about the subscription. It's cream because cream means subscription.
+**Rule:** one panel per page. Eyebrow, heading-section title and one body-small line, then the actions: one Primary (Skip this bag, or Resume) and Secondary buttons below it. Its title changes with the state: next bag, skipped, paused or cancelled.
+
+### Status message (Lab 18)
+
+**Use it** right after someone skips, pauses, resumes or cancels, to say what just happened in plain words: "You skipped the Fri, Dec 18 bag. You won't be charged for it."
+**Don't use it** for errors. Those stay with the field or button that caused them.
+**Rule:** a black check icon and one sentence in a white box with a border-strong edge. Skips and cancels always come with an Undo text link, on every page, for as long as that state lasts. It's announced to screen readers, and focus moves to it, because the button that was pressed may have just disappeared.
+
+### Order steps (Lab 18)
+
+**Use it** on the Status page to show where the next bag is: Reminder email sent, Skip window, Roasted, Ships, Arrives.
+**Don't use it** for setup flows or forms. It shows progress, it isn't a stepper you click.
+**Rule:** a 32px square marker joined by a 2px line. Each state changes more than color:
+- **Done:** near-black marker with a check, and a "Done" label for screen readers.
+- **Now:** cream marker with a 2px black edge, and the step is marked as the current one.
+- **Next:** white marker with the step number.
+- **Skipped:** grey marker and a struck-through title that says "Won't happen. Not charged."
+
+Every step has a date line, and the Ships step says you're charged when it ships, not before.
+
+### Confirm drawer (Lab 18)
+
+Pause and Cancel reuse the "How skipping works" drawer, with the same size, focus trap and Esc to close. Cancel is one honest step:
+- It lists exactly what happens (what stops, that there's no fee, what stays in the account).
+- It offers Pause as an equal choice, not a guilt trip.
+- It has three buttons: Cancel subscription (Primary), Pause instead and Keep my subscription.
+
+### Demo card (Lab 18)
+
+Checkout shows the saved card as text ("Visa ending 4242") with a Tag that says "Demo card", plus a body-small line saying nothing is charged. There are no card, password or address fields anywhere, and nothing is sent.
+
 ## Do's and Don'ts
 
 **Do**
@@ -508,6 +588,8 @@ This one chip replaces both the site's size swatches and the off-brand frequency
 - Keep the focus ring on every control.
 - (Lab 17) Say when and where: "We email you 3 days before each bag ships. Skip it right from that email, or from Account › Subscription."
 - (Lab 17) Say who picks the coffee and what it tastes like, anywhere someone commits.
+- (Lab 18) Put the way out in the same box as the next bag, so skipping never takes a search.
+- (Lab 18) Make skip and cancel undoable, and say what happens before someone cancels.
 
 **Don't**
 
@@ -517,6 +599,7 @@ This one chip replaces both the site's size swatches and the off-brand frequency
 - Don't put two Primary buttons in one panel. Then neither one is the main action.
 - Don't add type sizes between the six steps. Sizes 1px apart are what made the current site feel messy.
 - Don't use red for sales or promos. Red should only ever mean something went wrong.
+- (Lab 18) Don't guilt-trip on cancel or hide it behind extra screens. One honest confirm step, with Pause offered beside it.
 - (Lab 17) Don't put a bracket placeholder like "[X days]" in copy meant to reassure. In testing it read as broken (Lab 16 [T1-5]). Use a proposed value and flag it as a known gap instead.
 
 ## Known Gaps
@@ -536,6 +619,11 @@ This one chip replaces both the site's size swatches and the off-brand frequency
 - **(Lab 17) Tasting notes and prices.** The "Tastes like" notes and per-bag prices are stand-ins. Check them against Madcap's real lineup.
 - **(Lab 17) Sharing before buying.** One person wanted to screenshot the order for a friend. Not enough for a share feature yet; keep the confirmation summary compact.
 
+- **(Lab 18) Success color.** Still none. Status messages and done steps use a black check, so the words carry the meaning. Decide whether "confirmed" moments need a green.
+- **(Lab 18) Tag on the demo card.** The Tag rule says it's a pointer, not a status. Checkout bends that to label the demo card. Decide whether this needs its own small label style.
+- **(Lab 18) Made up, not researched:** free shipping, being charged when each bag ships (and never for skipped bags), pause lengths of 2, 4 or 8 weeks, a skip window that closes at 11:59 pm the night before shipping, arrival two to three weekdays after shipping, the brew-method grind copy, and every name, address and order on these pages. Managing a subscription after signup still has no research behind it.
+- **(Lab 18) Next coffee after signup.** Account shows a longtime subscriber, so its next bag isn't the first coffee picked at checkout. Fine for the demo, but a real account would follow on from the order.
+
 ## Lab 17 changes (30 Nov 2026)
 
 From the Lab 16 fix-now findings. No color, type, spacing or shape tokens changed.
@@ -548,3 +636,15 @@ From the Lab 16 fix-now findings. No color, type, spacing or shape tokens change
 6. Where to skip: the cream note, drawer step 2 and confirmation name both places, the reminder email and Account › Subscription.
 7. Reminder only in the drawer: the "Skip a delivery" item now says "We email you 3 days before each bag."
 8. 8 oz meant nothing: Option chip helper line converts size and frequency into cups a week.
+
+## Lab 18 changes (16 Dec 2026)
+
+Added three pages people need after they sign up, built phone first from this system. No color, type, spacing or shape tokens changed.
+
+1. Checkout: review the subscription, saved demo card, order total, the cream note and Pay. It sits between Subscribe and "You're subscribed."
+2. Account: the next-bag panel first, then schedule and size chips, past bags, saved coffees and brew method, details and Sign out.
+3. Order status: the skip window, order steps, details, and a way to change or cancel.
+4. New components: Next-bag panel, Status message, Order steps, plus the drawer reused as the Pause and Cancel confirm step.
+5. Layout: one column on phones, with a sticky right rail from 1025px.
+6. Links: the header Account icon, Subscribe to Checkout, and Manage subscription to Account.
+7. Confirmation now shows the tasting notes from the coffee's own bag when someone came from one coffee.
